@@ -9,12 +9,8 @@ and host it anywhere that serves static files.
 ```
 rakshitha-portfolio-vscode/
 ├── index.html      ← page content (cover + hidden chapters)
-├── style.css       ← pastel magazine styling, glass panels, animations
-├── script.js       ← chapter navigation (sections open on click)
-├── assets/
-│   ├── chip-3d.webp
-│   ├── layout-3d.webp
-│   └── wafer-3d.webp
+├── style.css       ← pastel magazine styling, 3D depth layers, animations
+├── script.js       ← chapter navigation + 3D tilt/parallax effects
 └── README.md
 ```
 
@@ -67,7 +63,12 @@ Then open <http://localhost:8000> in your browser.
 - Fonts (Playfair Display + Manrope) load from Google Fonts, with serif/sans
   fallbacks if offline.
 - Colour palette is soft pastels (blush, lavender, mint, powder blue, peach
-  and cream) over the realistic 3D chip/wafer/layout imagery, with dark plum
-  text for readability.
+  and cream) with dark plum text for readability.
+- The website itself is 3D (no 3D pictures): CSS perspective scenes, layered
+  floating glass panels at different depths, mouse tilt with a moving glare
+  on the cover/contents/cards, parallax pastel shapes, and 3D flip chapter
+  transitions. Decorative shapes are flat CSS/SVG graphics. Tilt only runs
+  for mouse/pen pointers so phone tapping and scrolling stay natural, and
+  all motion respects `prefers-reduced-motion`.
 - Fully responsive; chapters stay hidden until clicked from the cover contents
   menu or the Next Chapter buttons.

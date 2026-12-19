@@ -14,6 +14,9 @@
   <div class="bg-orb orb-one" aria-hidden="true"></div>
   <div class="bg-orb orb-two" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
+  <div class="float-shape shape-ring" aria-hidden="true"></div>
+  <div class="float-shape shape-square" aria-hidden="true"></div>
+  <div class="float-shape shape-dot" aria-hidden="true"></div>
 
   <header class="topbar">
     <button class="brand" data-open="cover" aria-label="Back to cover">R<span>.</span>S<span>.</span>H<span>.</span></button>
@@ -21,7 +24,7 @@
 
   <main>
     <section id="cover" class="page cover is-active" aria-label="Cover">
-      <div class="cover-copy reveal">
+      <div class="cover-copy reveal tilt" data-tilt="5">
         <p class="kicker">The Layout Issue · Analog &amp; Mixed-Signal IC Design</p>
         <h1>Rakshitha<br /><em>S Hiremath</em></h1>
         <p class="role">Analog Layout Engineer</p>
@@ -33,18 +36,32 @@
         </div>
       </div>
 
-      <div class="cover-art reveal delay-1" aria-hidden="true">
-        <img src="assets/chip-3d.webp" alt="" />
-        <div class="glass-caption">Where precision<br />meets silicon.</div>
+      <div class="cover-stage reveal delay-1" aria-hidden="true">
+        <div class="stage-card tilt" data-tilt="10">
+          <div class="layer layer-back"></div>
+          <div class="layer layer-mid"></div>
+          <svg class="chip-outline" viewBox="0 0 240 240" role="presentation">
+            <g fill="none" stroke-linecap="round">
+              <rect x="62" y="62" width="116" height="116" rx="18" class="chip-body"/>
+              <rect x="88" y="88" width="64" height="64" rx="10" class="chip-core"/>
+              <path class="chip-trace" d="M88 120h-26M62 92H34M62 148H34M152 120h26M178 92h28M178 148h28M120 88V62M92 62V34M148 62V34M120 152v26M92 178v28M148 178v28"/>
+              <circle cx="120" cy="120" r="7" class="chip-dot"/>
+            </g>
+          </svg>
+          <div class="layer layer-front glass-caption">Where precision<br />meets silicon.</div>
+          <span class="depth-chip depth-a">matching</span>
+          <span class="depth-chip depth-b">symmetry</span>
+          <span class="depth-chip depth-c">LVS clean</span>
+        </div>
       </div>
 
       <div class="contents glass reveal delay-2">
         <h2>In this issue</h2>
-        <button class="contents-item" data-open="approach"><span>01</span><strong>Approach</strong><small>How a block becomes layout</small><b>→</b></button>
-        <button class="contents-item" data-open="expertise"><span>02</span><strong>Expertise</strong><small>Nodes, tools &amp; techniques</small><b>→</b></button>
-        <button class="contents-item" data-open="projects"><span>03</span><strong>Projects</strong><small>Blocks, cells &amp; test chips</small><b>→</b></button>
-        <button class="contents-item" data-open="practice"><span>04</span><strong>Practice</strong><small>Learning, in public</small><b>→</b></button>
-        <button class="contents-item" data-open="contact"><span>05</span><strong>Contact</strong><small>Start a conversation</small><b>→</b></button>
+        <button class="contents-item tilt" data-tilt="3" data-open="approach"><span>01</span><strong>Approach</strong><small>How a block becomes layout</small><b>→</b></button>
+        <button class="contents-item tilt" data-tilt="3" data-open="expertise"><span>02</span><strong>Expertise</strong><small>Nodes, tools &amp; techniques</small><b>→</b></button>
+        <button class="contents-item tilt" data-tilt="3" data-open="projects"><span>03</span><strong>Projects</strong><small>Blocks, cells &amp; test chips</small><b>→</b></button>
+        <button class="contents-item tilt" data-tilt="3" data-open="practice"><span>04</span><strong>Practice</strong><small>Learning, in public</small><b>→</b></button>
+        <button class="contents-item tilt" data-tilt="3" data-open="contact"><span>05</span><strong>Contact</strong><small>Start a conversation</small><b>→</b></button>
       </div>
 
       <div class="ticker" aria-hidden="true">
@@ -57,18 +74,18 @@
 
     <section id="approach" class="page chapter" aria-label="Approach" hidden>
       <div class="chapter-hero">
-        <img src="assets/layout-3d.webp" alt="" aria-hidden="true" />
-        <div class="glass title-card">
+        <div class="hero-scene hue-rose" aria-hidden="true"><span class="hero-ring"></span><span class="hero-panel panel-a"></span><span class="hero-panel panel-b"></span><span class="hero-panel panel-c"></span><span class="hero-orbit"></span></div>
+        <div class="glass title-card tilt" data-tilt="6">
           <p class="kicker">Chapter 01</p>
           <h2>The Approach</h2>
           <p>Every block starts as intent — then becomes geometry.</p>
         </div>
       </div>
       <div class="spread">
-        <article class="glass card reveal"><span class="num">01</span><h3>Understand the intent</h3><p>Read the schematic for what must match, what must stay quiet, and which nets carry current that matters.</p></article>
-        <article class="glass card reveal"><span class="num">02</span><h3>Floorplan first</h3><p>Place for symmetry and gradients before routing a single wire. A good floorplan makes matching almost free.</p></article>
-        <article class="glass card reveal"><span class="num">03</span><h3>Match, then route</h3><p>Common-centroid arrays, interdigitation and dummies first; then routing that respects resistance, shielding and electromigration.</p></article>
-        <article class="glass card reveal"><span class="num">04</span><h3>Verify, clean, repeat</h3><p>DRC, LVS and antenna checks until the layout is not just correct, but calm — readable by the next engineer.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">01</span><h3>Understand the intent</h3><p>Read the schematic for what must match, what must stay quiet, and which nets carry current that matters.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">02</span><h3>Floorplan first</h3><p>Place for symmetry and gradients before routing a single wire. A good floorplan makes matching almost free.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">03</span><h3>Match, then route</h3><p>Common-centroid arrays, interdigitation and dummies first; then routing that respects resistance, shielding and electromigration.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">04</span><h3>Verify, clean, repeat</h3><p>DRC, LVS and antenna checks until the layout is not just correct, but calm — readable by the next engineer.</p></article>
       </div>
       <div class="chapter-nav">
         <button class="btn ghost" data-open="cover">← Back to Cover</button>
@@ -78,15 +95,15 @@
 
     <section id="expertise" class="page chapter" aria-label="Expertise" hidden>
       <div class="chapter-hero">
-        <img src="assets/wafer-3d.webp" alt="" aria-hidden="true" />
-        <div class="glass title-card">
+        <div class="hero-scene hue-lavender" aria-hidden="true"><span class="hero-ring"></span><span class="hero-panel panel-a"></span><span class="hero-panel panel-b"></span><span class="hero-panel panel-c"></span><span class="hero-orbit"></span></div>
+        <div class="glass title-card tilt" data-tilt="6">
           <p class="kicker">Chapter 02</p>
           <h2>Expertise</h2>
           <p>Custom layout across mature and advanced nodes.</p>
         </div>
       </div>
       <div class="spread two">
-        <article class="glass card reveal">
+        <article class="glass card reveal tilt" data-tilt="7">
           <h3>Layout craft</h3>
           <ul class="tags">
             <li>Analog &amp; mixed-signal layout</li><li>Device matching</li><li>Common-centroid</li>
@@ -94,16 +111,16 @@
             <li>Dummy fill</li><li>DRC / LVS closure</li>
           </ul>
         </article>
-        <article class="glass card reveal">
+        <article class="glass card reveal tilt" data-tilt="7">
           <h3>Nodes &amp; education</h3>
           <p><strong>180nm · 130nm · 65nm · 22nm</strong></p>
           <p>BE in Electronics &amp; Communication Engineering, Don Bosco Institute of Technology — GPA <strong>9.09</strong>.</p>
         </article>
-        <article class="glass card reveal">
+        <article class="glass card reveal tilt" data-tilt="7">
           <h3>Tools</h3>
           <ul class="tags"><li>Cadence Virtuoso</li><li>KLayout</li><li>Xschem</li><li>Verification flows</li></ul>
         </article>
-        <article class="glass card reveal">
+        <article class="glass card reveal tilt" data-tilt="7">
           <h3>Scripting &amp; automation</h3>
           <ul class="tags"><li>SKILL</li><li>Python</li><li>PDK automation</li><li>Resistance calculators</li><li>Bindkeys &amp; utilities</li></ul>
         </article>
@@ -116,21 +133,21 @@
 
     <section id="projects" class="page chapter" aria-label="Projects" hidden>
       <div class="chapter-hero">
-        <img src="assets/chip-3d.webp" alt="" aria-hidden="true" />
-        <div class="glass title-card">
+        <div class="hero-scene hue-mint" aria-hidden="true"><span class="hero-ring"></span><span class="hero-panel panel-a"></span><span class="hero-panel panel-b"></span><span class="hero-panel panel-c"></span><span class="hero-orbit"></span></div>
+        <div class="glass title-card tilt" data-tilt="6">
           <p class="kicker">Chapter 03</p>
           <h2>Projects</h2>
           <p>Blocks and cells, described by craft.</p>
         </div>
       </div>
       <div class="spread">
-        <article class="glass card project reveal"><span class="num">A</span><h3>Voltage reference / BGR</h3><p>Bandgap and reference layout with matched resistor ladders, careful thermal placement and low-resistance routing.</p></article>
-        <article class="glass card project reveal"><span class="num">B</span><h3>PMIC power FETs &amp; comparators</h3><p>Large power devices and sensing comparators balanced for current density, matching and clean verification.</p></article>
-        <article class="glass card project reveal"><span class="num">C</span><h3>Op-amps, comparators &amp; DACs</h3><p>Amplifier and comparator layout alongside 6–9-bit DAC arrays built from repeatable unit cells.</p></article>
-        <article class="glass card project reveal"><span class="num">D</span><h3>Neuromorphic test chip</h3><p>Experimental test-chip layout where regularity and array discipline carry the design.</p></article>
-        <article class="glass card project reveal"><span class="num">E</span><h3>DAC unit-cell layout</h3><p>Unit cells designed for tiling: identical environments, dummies and predictable parasitics.</p></article>
-        <article class="glass card project reveal"><span class="num">F</span><h3>GaN / HEMT test structures</h3><p>Test structures for wide-bandgap devices, laid out for measurement clarity.</p></article>
-        <article class="glass card project reveal"><span class="num">G</span><h3>KLayout PDK automation</h3><p>Scripted PDK and layout utilities that turn repetitive checks into one-click routines.</p></article>
+        <article class="glass card project reveal tilt" data-tilt="7"><span class="num">A</span><h3>Voltage reference / BGR</h3><p>Bandgap and reference layout with matched resistor ladders, careful thermal placement and low-resistance routing.</p></article>
+        <article class="glass card project reveal tilt" data-tilt="7"><span class="num">B</span><h3>PMIC power FETs &amp; comparators</h3><p>Large power devices and sensing comparators balanced for current density, matching and clean verification.</p></article>
+        <article class="glass card project reveal tilt" data-tilt="7"><span class="num">C</span><h3>Op-amps, comparators &amp; DACs</h3><p>Amplifier and comparator layout alongside 6–9-bit DAC arrays built from repeatable unit cells.</p></article>
+        <article class="glass card project reveal tilt" data-tilt="7"><span class="num">D</span><h3>Neuromorphic test chip</h3><p>Experimental test-chip layout where regularity and array discipline carry the design.</p></article>
+        <article class="glass card project reveal tilt" data-tilt="7"><span class="num">E</span><h3>DAC unit-cell layout</h3><p>Unit cells designed for tiling: identical environments, dummies and predictable parasitics.</p></article>
+        <article class="glass card project reveal tilt" data-tilt="7"><span class="num">F</span><h3>GaN / HEMT test structures</h3><p>Test structures for wide-bandgap devices, laid out for measurement clarity.</p></article>
+        <article class="glass card project reveal tilt" data-tilt="7"><span class="num">G</span><h3>KLayout PDK automation</h3><p>Scripted PDK and layout utilities that turn repetitive checks into one-click routines.</p></article>
       </div>
       <div class="chapter-nav">
         <button class="btn ghost" data-open="cover">← Back to Cover</button>
@@ -140,19 +157,19 @@
 
     <section id="practice" class="page chapter" aria-label="Practice" hidden>
       <div class="chapter-hero">
-        <img src="assets/layout-3d.webp" alt="" aria-hidden="true" />
-        <div class="glass title-card">
+        <div class="hero-scene hue-powder" aria-hidden="true"><span class="hero-ring"></span><span class="hero-panel panel-a"></span><span class="hero-panel panel-b"></span><span class="hero-panel panel-c"></span><span class="hero-orbit"></span></div>
+        <div class="glass title-card tilt" data-tilt="6">
           <p class="kicker">Chapter 04</p>
           <h2>Practice</h2>
           <p>Two hours a week, compounding.</p>
         </div>
       </div>
       <div class="spread">
-        <article class="glass card reveal"><span class="num">W1</span><h3>Matching &amp; symmetry</h3><p>Annotated sketches of matched pairs, gradients and common-centroid trade-offs.</p></article>
-        <article class="glass card reveal"><span class="num">W2</span><h3>Routing resistance</h3><p>Estimating and reducing resistance in ladders, switches and power paths.</p></article>
-        <article class="glass card reveal"><span class="num">W3</span><h3>Automation</h3><p>SKILL and Python utilities — calculators, bindkeys and checks that save hours.</p></article>
-        <article class="glass card reveal"><span class="num">W4</span><h3>Review &amp; reflect</h3><p>Capstone review: what changed, what to practise next, what to teach someone else.</p></article>
-        <article class="glass card reveal wide"><h3>Also learning</h3><p>Semiconductor packaging fundamentals and generative-AI tools for engineering workflows — because layout does not end at the die edge.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">W1</span><h3>Matching &amp; symmetry</h3><p>Annotated sketches of matched pairs, gradients and common-centroid trade-offs.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">W2</span><h3>Routing resistance</h3><p>Estimating and reducing resistance in ladders, switches and power paths.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">W3</span><h3>Automation</h3><p>SKILL and Python utilities — calculators, bindkeys and checks that save hours.</p></article>
+        <article class="glass card reveal tilt" data-tilt="7"><span class="num">W4</span><h3>Review &amp; reflect</h3><p>Capstone review: what changed, what to practise next, what to teach someone else.</p></article>
+        <article class="glass card reveal wide tilt" data-tilt="7"><h3>Also learning</h3><p>Semiconductor packaging fundamentals and generative-AI tools for engineering workflows — because layout does not end at the die edge.</p></article>
       </div>
       <div class="chapter-nav">
         <button class="btn ghost" data-open="cover">← Back to Cover</button>
@@ -162,15 +179,15 @@
 
     <section id="contact" class="page chapter" aria-label="Contact" hidden>
       <div class="chapter-hero">
-        <img src="assets/wafer-3d.webp" alt="" aria-hidden="true" />
-        <div class="glass title-card">
+        <div class="hero-scene hue-peach" aria-hidden="true"><span class="hero-ring"></span><span class="hero-panel panel-a"></span><span class="hero-panel panel-b"></span><span class="hero-panel panel-c"></span><span class="hero-orbit"></span></div>
+        <div class="glass title-card tilt" data-tilt="6">
           <p class="kicker">Chapter 05</p>
           <h2>Contact</h2>
           <p>The last page is an invitation.</p>
         </div>
       </div>
       <div class="contact-stack contact-stack--single">
-        <a class="glass contact-card contact-card--featured reveal" href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener" aria-label="Open Rakshitha on LinkedIn">
+        <a class="glass contact-card contact-card--featured reveal tilt" data-tilt="7" href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener" aria-label="Open Rakshitha on LinkedIn">
           <span class="contact-icon in" aria-hidden="true">in</span>
           <span class="contact-text">
             <small>LinkedIn — tap to connect</small>
