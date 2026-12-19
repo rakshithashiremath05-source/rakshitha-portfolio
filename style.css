@@ -130,8 +130,10 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;
 
 /* Contact */
 .contact-stack{display:flex;flex-direction:column;gap:1.1rem;max-width:760px}
+.contact-stack--single{margin-inline:auto;width:100%}
 .contact-card{display:flex;align-items:center;gap:1.2rem;padding:1.5rem;text-decoration:none;color:var(--ink);
   transition:all .4s ease}
+.contact-card--featured{padding:clamp(1.5rem,4vw,2.4rem);min-height:168px}
 .contact-card:hover{transform:translateY(-4px) scale(1.01);background:rgba(24,24,30,.66);border-color:var(--accent)}
 .contact-icon{flex:0 0 auto;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
   font-size:1.5rem;background:linear-gradient(140deg,rgba(217,169,92,.34),rgba(168,216,230,.22));
@@ -160,6 +162,7 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
   main{padding-top:1.4rem}
   .chapter-hero{min-height:240px}
   .contact-card{padding:1.15rem;gap:.9rem}
+  .contact-card--featured{min-height:132px}
   .contact-icon{width:48px;height:48px}
 }
 @media (prefers-reduced-motion:reduce){

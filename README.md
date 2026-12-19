@@ -62,9 +62,9 @@ Then open <http://localhost:8000> in your browser.
 
 ## Notes
 
-- Contact buttons redirect directly: Email opens Gmail compose, LinkedIn opens the
-  profile in a new tab. The addresses are not shown as visible text on the page.
-- Fonts (Bodoni Moda + Source Serif) load from Google Fonts, with Georgia/serif
+- The Contact section has a single LinkedIn card that redirects directly to the
+  profile in a new tab. The LinkedIn address is not shown as visible text.
+- Fonts (Playfair Display + Manrope) load from Google Fonts, with serif/sans
   fallbacks if offline.
 - Fully responsive; chapters stay hidden until clicked from the cover contents
-  menu, the top navigation, or the Next Chapter buttons.
+  menu or the Next Chapter buttons.
