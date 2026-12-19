@@ -35,19 +35,15 @@ body::after{
 .orb-two{width:360px;height:360px;background:#2f6f7e;bottom:-140px;left:-100px;animation-delay:-6s}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,50px) scale(1.12)}}
 
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  padding:.8rem clamp(1rem,4vw,3rem);backdrop-filter:blur(14px);background:rgba(10,10,13,.62);
+.topbar{position:relative;z-index:20;display:flex;align-items:center;justify-content:flex-start;
+  padding:.9rem clamp(1rem,4vw,3rem);backdrop-filter:blur(14px);background:rgba(10,10,13,.42);
   border-bottom:1px solid var(--glass-border)}
 .brand{font-family:var(--serif);font-weight:800;font-size:1.35rem;letter-spacing:.06em;color:var(--ink);
-  background:none;border:none;cursor:pointer}
+  background:none;border:none;cursor:pointer;padding:.25rem 0}
 .brand span{color:var(--accent)}
-.topnav{display:flex;gap:.25rem;flex-wrap:wrap;justify-content:flex-end}
-.topnav button{font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:.45rem .8rem;cursor:pointer;
-  transition:all .3s ease}
-.topnav button:hover,.topnav button.active{color:var(--ink);border-color:var(--glass-border);background:var(--glass)}
 
-main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(1.2rem,4vw,3rem)}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;
+  padding:clamp(1.6rem,5vw,3.4rem) clamp(1rem,4vw,3rem) clamp(1.2rem,4vw,3rem)}
 .page{display:none}
 .page.is-active{display:block;animation:pageIn .65s cubic-bezier(.22,1,.36,1) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
@@ -61,8 +57,9 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(1.
 
 /* Cover */
 .cover.is-active{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,4vw,3rem);align-items:center}
-.cover-copy h1{font-family:var(--serif);font-weight:800;line-height:.95;
-  font-size:clamp(3.2rem,9vw,6.8rem);margin:.6rem 0 .4rem}
+.cover-copy{padding-top:.4rem;min-width:0}
+.cover-copy h1{font-family:var(--serif);font-weight:800;line-height:1.02;
+  font-size:clamp(3rem,8.5vw,6.8rem);margin:.7rem 0 .5rem;padding-top:.08em;overflow:visible}
 .cover-copy h1 em{font-style:italic;font-weight:500;
   background:linear-gradient(92deg,var(--accent),var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent}
@@ -159,7 +156,8 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
   .cover-art{order:-1;max-width:420px;margin:0 auto;width:100%}
   .contents-item{grid-template-columns:2.2rem 1fr 1.6rem}
   .contents-item small{display:none}
-  .topnav button{padding:.4rem .55rem;font-size:.72rem}
+  .topbar{padding:.75rem 1rem}
+  main{padding-top:1.4rem}
   .chapter-hero{min-height:240px}
   .contact-card{padding:1.15rem;gap:.9rem}
   .contact-icon{width:48px;height:48px}

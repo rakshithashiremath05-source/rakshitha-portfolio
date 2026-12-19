@@ -2,7 +2,6 @@
 // sections stay hidden until a chapter is clicked.
 (function () {
   var pages = document.querySelectorAll(".page");
-  var navButtons = document.querySelectorAll(".topnav button");
 
   function openPage(id) {
     var target = document.getElementById(id);
@@ -12,10 +11,6 @@
       var isTarget = page === target;
       page.hidden = !isTarget;
       page.classList.toggle("is-active", isTarget);
-    });
-
-    navButtons.forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-open") === id);
     });
 
     // Restart entrance animations inside the newly opened chapter.
