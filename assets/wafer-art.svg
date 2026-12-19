@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520">
+  <defs>
+    <radialGradient id="wafer" cx=".5" cy=".45" r=".65">
+      <stop offset="0" stop-color="#2b4c9b"/><stop offset=".7" stop-color="#16295e"/><stop offset="1" stop-color="#241a4d"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="600" cy="260" r="235"/></clipPath>
+  </defs>
+  <rect width="1200" height="520" fill="#0d1836"/>
+  <circle cx="600" cy="260" r="235" fill="url(#wafer)" stroke="rgba(255,255,255,.4)" stroke-width="3"/>
+  <g clip-path="url(#disc)" stroke="rgba(125,211,252,.5)" stroke-width="2">
+    <path d="M365 140 H835 M365 210 H835 M365 280 H835 M365 350 H835 M365 420 H835"/>
+    <path d="M440 25 V495 M525 25 V495 M610 25 V495 M695 25 V495 M780 25 V495"/>
+  </g>
+  <g clip-path="url(#disc)">
+    <rect x="527" y="212" width="81" height="66" fill="rgba(255,184,107,.55)"/>
+    <rect x="697" y="282" width="81" height="66" fill="rgba(125,211,252,.45)"/>
+    <rect x="442" y="352" width="81" height="66" fill="rgba(255,255,255,.25)"/>
+  </g>
+  <path d="M430 90 A235 235 0 0 1 770 90" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/>
+</svg>

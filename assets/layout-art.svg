@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16295e"/><stop offset="1" stop-color="#2a1e52"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <g opacity=".9">
+    <rect x="90" y="80" width="300" height="150" rx="10" fill="rgba(125,211,252,.28)" stroke="#7dd3fc" stroke-width="2"/>
+    <rect x="430" y="80" width="300" height="150" rx="10" fill="rgba(255,184,107,.30)" stroke="#ffb86b" stroke-width="2"/>
+    <rect x="770" y="80" width="300" height="150" rx="10" fill="rgba(125,211,252,.28)" stroke="#7dd3fc" stroke-width="2"/>
+    <rect x="90" y="290" width="470" height="150" rx="10" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+    <rect x="600" y="290" width="470" height="150" rx="10" fill="rgba(255,184,107,.20)" stroke="#ffb86b" stroke-width="2"/>
+  </g>
+  <g stroke="#eef3ff" stroke-width="3" fill="none" opacity=".75">
+    <path d="M390 155 H430"/><path d="M730 155 H770"/><path d="M240 230 V290"/>
+    <path d="M580 155 V365 H600"/><path d="M920 230 V290"/><path d="M325 365 H835"/>
+  </g>
+  <g fill="#ffb86b"><circle cx="240" cy="155" r="8"/><circle cx="580" cy="155" r="8"/><circle cx="920" cy="155" r="8"/><circle cx="580" cy="365" r="8"/></g>
+  <g stroke="rgba(255,255,255,.35)" stroke-width="2">
+    <path d="M130 110 v90 M170 110 v90 M210 110 v90 M250 110 v90 M290 110 v90 M330 110 v90"/>
+    <path d="M810 110 v90 M850 110 v90 M890 110 v90 M930 110 v90 M970 110 v90 M1010 110 v90"/>
+  </g>
+</svg>
