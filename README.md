@@ -9,12 +9,12 @@ and host it anywhere that serves static files.
 ```
 rakshitha-portfolio-vscode/
 ├── index.html      ← page content (cover + hidden chapters)
-├── style.css       ← magazine styling, glass panels, animations
+├── style.css       ← pastel magazine styling, glass panels, animations
 ├── script.js       ← chapter navigation (sections open on click)
 ├── assets/
-│   ├── chip-art.svg
-│   ├── layout-art.svg
-│   └── wafer-art.svg
+│   ├── chip-3d.webp
+│   ├── layout-3d.webp
+│   └── wafer-3d.webp
 └── README.md
 ```
 
@@ -66,5 +66,8 @@ Then open <http://localhost:8000> in your browser.
   profile in a new tab. The LinkedIn address is not shown as visible text.
 - Fonts (Playfair Display + Manrope) load from Google Fonts, with serif/sans
   fallbacks if offline.
+- Colour palette is soft pastels (blush, lavender, mint, powder blue, peach
+  and cream) over the realistic 3D chip/wafer/layout imagery, with dark plum
+  text for readability.
 - Fully responsive; chapters stay hidden until clicked from the cover contents
   menu or the Next Chapter buttons.
