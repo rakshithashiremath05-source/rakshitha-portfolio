@@ -3,28 +3,35 @@
 Portfolio for **Rakshitha S Hiremath, Analog Layout Engineer**.
 Plain HTML, CSS and JavaScript — no build step, no dependencies.
 
-## Design
+## Design (designer-portfolio reel style)
 
-- **Hero:** 3D avatar (`avatar-3d.webp`) with a voice-intro play button
-  (`voice-intro.mp3`, no autoplay).
-- **Rest of the page:** a scroll-driven storytelling sequence. One central
-  chip visual stays sticky and is built step by step as you scroll:
-  1. About — blank silicon die appears
-  2. Expertise — matched device blocks are placed
-  3. Projects — metal routing traces and vias connect the blocks
-  4. Practice — DRC/LVS-clean verification stamp
-  5. Contact — finished chip, packaged with pins, LinkedIn CTA
+1. **Hero:** "Hi, I'm Rakshitha. I am a …" with typewriter-cycling titles
+   (Analog Layout Engineer / Mixed-Signal Layout Designer / SKILL Automation
+   Builder / Matching Specialist), 3D avatar (`avatar-3d.webp`) and a
+   voice-intro play button (`voice-intro.mp3`, no autoplay).
+2. **Magic happens behind the doors:** four coloured doors (cerulean, neon
+   rose, violet, blue) that swing open in 3D on hover/tap to reveal skills —
+   Analog Layout, Mixed-Signal Layout, Automation & SKILL,
+   Verification & Signoff.
+3. **Let's go back in time:** vertical timeline 2026 → 2020 (Pravarta Labs,
+   project milestones, BE ECE 2024 GPA 9.09, started ECE 2020).
+4. **Things I've built:** project showcase cards, incl. the Virtuoso SKILL
+   scripts GitHub link and the Matching Pattern Gradient Checker.
+5. **Got a project? Let's build it together:** LinkedIn contact CTA.
+
 - Palette: Jet Black `#0A0A0A`, Cerulean Blue `#007BA7`, Neon Rose `#FF2055`.
-- Only the scroll-story animation and a simple fade are used.
-- `prefers-reduced-motion`: story shown statically, all content visible.
+- LinkedIn-only contact; no phone/email/client names; title is
+  "Analog Layout Engineer".
+- Smooth scroll reveals; mobile responsive; `prefers-reduced-motion`
+  shows everything statically; hero visible on fresh load.
 
 ## Files
 
 ```
 rakshitha-portfolio-vscode/
-├── index.html      ← hero + scroll-story sections
-├── style.css       ← palette, hero, sticky story stage, chip layers
-├── script.js       ← mobile nav, voice intro, story step observer
+├── index.html      ← hero, doors, timeline, projects, contact
+├── style.css       ← palette, doors (3D rotateY), timeline, cards
+├── script.js       ← title cycler, doors, reveals, voice intro, nav
 ├── avatar-3d.webp  ← 3D avatar hero image
 ├── voice-intro.mp3 ← voice introduction audio
 └── README.md

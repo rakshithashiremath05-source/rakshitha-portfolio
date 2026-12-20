@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Rakshitha S Hiremath, Analog Layout Engineer working on analog and mixed-signal IC layout." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
 <link rel="preload" as="image" href="avatar-3d.webp" fetchpriority="high" />
 <link rel="stylesheet" href="style.css" />
 </head>
@@ -16,20 +16,22 @@
   <a class="brand" href="#home" aria-label="Rakshitha S Hiremath home"><span class="brand-mark">R<span>.</span>S<span>.</span>H<span>.</span></span><span class="brand-name">Rakshitha<small>Analog Layout Engineer</small></span></a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-    <a href="#home" class="is-current">Home</a><a href="#about">About</a><a href="#expertise">Expertise</a>
-    <a href="#projects">Projects</a><a href="#practice">Practice</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#doors">Skills</a><a href="#timeline">Journey</a>
+    <a href="#projects">Projects</a><a href="#contact">Contact</a>
     <a class="nav-cta" href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener">Connect on LinkedIn</a>
   </nav>
 </header>
 
 <main>
-<!-- HERO : 3D avatar + voice intro -->
+<!-- 1 · HERO : Hi, I'm Rakshitha. I am a ... -->
 <section id="home" class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-copy fade">
+    <div class="hero-copy">
       <p class="eyebrow">Analog &amp; Mixed-Signal IC Layout</p>
-      <h1>Precision Analog Layout, <span>Built to Match</span></h1>
-      <p class="hero-sub">I’m <strong>Rakshitha S Hiremath</strong>, an Analog Layout Engineer crafting matched, symmetric, verification-clean layout — from bandgap references and power FETs to DAC arrays and automation that saves hours.</p>
+      <h1>Hi, I’m Rakshitha.<br />I am a
+        <span class="cycler" aria-live="polite"><span id="cyclerText">Analog Layout Engineer</span><span class="caret" aria-hidden="true"></span></span>
+      </h1>
+      <p class="hero-sub">I craft matched, symmetric, verification-clean layout — from bandgap references and power FETs to DAC arrays and automation that saves hours. 1.8 years across 180nm to 22nm nodes.</p>
       <div class="hero-actions">
         <a class="btn btn-rose" href="#projects">View Projects</a>
         <a class="btn btn-outline" href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
@@ -37,9 +39,8 @@
       <div class="hero-badges" aria-label="Highlights">
         <span>✓ Matching &amp; common-centroid</span><span>✓ DRC / LVS clean</span><span>✓ SKILL &amp; Python automation</span>
       </div>
-      <p class="scroll-hint">Scroll — watch a chip come to life ↓</p>
     </div>
-    <figure class="hero-avatar fade">
+    <figure class="hero-avatar">
       <div class="avatar-frame">
         <img src="avatar-3d.webp" alt="3D avatar of Rakshitha, an analog layout engineer, at a desk with monitors showing IC layout" width="720" height="720" loading="eager" fetchpriority="high" decoding="async" />
         <span class="speech-bubble">Hi, I’m Rakshitha!</span>
@@ -52,171 +53,109 @@
       <audio id="voiceIntroAudio" src="voice-intro.mp3" preload="metadata"></audio>
     </figure>
   </div>
+  <p class="scroll-hint" aria-hidden="true">Scroll ↓</p>
 </section>
 
-<!-- SCROLL STORY : one chip, built step by step -->
-<div class="story" id="story" data-step="1">
-  <div class="story-stage" aria-hidden="true">
-    <svg class="chip" viewBox="0 0 600 600" role="img" aria-label="A chip being built step by step">
-      <defs>
-        <linearGradient id="chipGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#007BA7"/><stop offset="1" stop-color="#FF2055"/>
-        </linearGradient>
-        <radialGradient id="waferGrad" cx=".5" cy=".45" r=".65">
-          <stop offset="0" stop-color="#12303e"/><stop offset=".7" stop-color="#0b1c26"/><stop offset="1" stop-color="#071318"/>
-        </radialGradient>
-      </defs>
-
-      <!-- STEP 5 (behind): package pins -->
-      <g class="layer layer-package">
-        <g fill="#9fd8ea">
-          <rect x="150" y="52" width="16" height="58" rx="5"/><rect x="212" y="52" width="16" height="58" rx="5"/><rect x="274" y="52" width="16" height="58" rx="5"/><rect x="336" y="52" width="16" height="58" rx="5"/><rect x="398" y="52" width="16" height="58" rx="5"/>
-          <rect x="150" y="490" width="16" height="58" rx="5"/><rect x="212" y="490" width="16" height="58" rx="5"/><rect x="274" y="490" width="16" height="58" rx="5"/><rect x="336" y="490" width="16" height="58" rx="5"/><rect x="398" y="490" width="16" height="58" rx="5"/>
-          <rect x="52" y="150" width="58" height="16" rx="5"/><rect x="52" y="212" width="58" height="16" rx="5"/><rect x="52" y="274" width="58" height="16" rx="5"/><rect x="52" y="336" width="58" height="16" rx="5"/><rect x="52" y="398" width="58" height="16" rx="5"/>
-          <rect x="490" y="150" width="58" height="16" rx="5"/><rect x="490" y="212" width="58" height="16" rx="5"/><rect x="490" y="274" width="58" height="16" rx="5"/><rect x="490" y="336" width="58" height="16" rx="5"/><rect x="490" y="398" width="58" height="16" rx="5"/>
-        </g>
-        <rect x="104" y="104" width="392" height="392" rx="34" fill="none" stroke="url(#chipGrad)" stroke-width="5"/>
-      </g>
-
-      <!-- STEP 1: wafer + blank die -->
-      <g class="layer layer-wafer">
-        <circle cx="300" cy="300" r="252" fill="url(#waferGrad)" stroke="#007BA7" stroke-width="3"/>
-        <g stroke="#007BA7" stroke-opacity=".28" stroke-width="1.5">
-          <path d="M110 200h380M90 300h420M110 400h380M200 110v380M300 90v420M400 110v380"/>
-        </g>
-        <rect x="150" y="150" width="300" height="300" rx="18" fill="#0a141b" fill-opacity=".72" stroke="#39b6dd" stroke-width="3"/>
-      </g>
-
-      <!-- STEP 2: devices placed, matched pairs -->
-      <g class="layer layer-devices">
-        <g font-family="Space Grotesk, sans-serif" font-size="26" font-weight="700" text-anchor="middle">
-          <rect x="182" y="186" width="86" height="86" rx="10" fill="#007BA7"/><text x="225" y="240" fill="#fff">A</text>
-          <rect x="332" y="186" width="86" height="86" rx="10" fill="#FF2055"/><text x="375" y="240" fill="#fff">B</text>
-          <rect x="332" y="328" width="86" height="86" rx="10" fill="#007BA7"/><text x="375" y="382" fill="#fff">A</text>
-          <rect x="182" y="328" width="86" height="86" rx="10" fill="#FF2055"/><text x="225" y="382" fill="#fff">B</text>
-        </g>
-        <circle cx="300" cy="300" r="9" fill="#fff"/>
-        <path d="M268 229h64M268 371h64" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 6"/>
-      </g>
-
-      <!-- STEP 3: routing traces + vias -->
-      <g class="layer layer-routing" fill="none" stroke-linecap="round">
-        <path class="trace" pathLength="100" d="M225 186V150h-75M375 186V150h75M182 229H150M418 229h32M182 371H150M418 371h32M225 414v36h-75M375 414v36h75" stroke="#39b6dd" stroke-width="6"/>
-        <path class="trace trace-rose" pathLength="100" d="M268 300h64M300 268v64M225 272v56M375 272v56" stroke="#FF2055" stroke-width="6"/>
-        <g fill="#fff" stroke="#007BA7" stroke-width="3">
-          <circle cx="150" cy="150" r="9"/><circle cx="450" cy="150" r="9"/><circle cx="150" cy="450" r="9"/><circle cx="450" cy="450" r="9"/>
-          <circle cx="300" cy="300" r="10"/>
-        </g>
-      </g>
-
-      <!-- STEP 4: verification -->
-      <g class="layer layer-verify">
-        <g font-family="Manrope, sans-serif" font-weight="800">
-          <circle cx="432" cy="168" r="30" fill="#0a0a0a" stroke="#2ee6a8" stroke-width="4"/>
-          <path d="M418 168l10 10 18-20" fill="none" stroke="#2ee6a8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <g transform="rotate(-9 300 468)">
-            <rect x="188" y="442" width="224" height="50" rx="10" fill="none" stroke="#2ee6a8" stroke-width="4"/>
-            <text x="300" y="475" text-anchor="middle" font-size="24" letter-spacing="3" fill="#2ee6a8">DRC · LVS CLEAN</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- STEP 5: finished chip label -->
-      <g class="layer layer-label" font-family="Space Grotesk, sans-serif" text-anchor="middle">
-        <text x="300" y="292" font-size="44" font-weight="700" fill="#fff">R.S.H.</text>
-        <text x="300" y="330" font-size="19" letter-spacing="4" fill="#9fd8ea">ANALOG LAYOUT</text>
-      </g>
-    </svg>
-
-    <div class="story-progress" aria-hidden="true">
-      <span class="dot is-on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
-    </div>
-    <p class="story-step-label" id="storyStepLabel">Step 1 of 5 · The blank die</p>
-  </div>
-
-  <div class="story-steps">
-    <!-- STEP 1 · ABOUT -->
-    <section id="about" class="step" data-step="1">
-      <div class="step-panel">
-        <p class="eyebrow">Step 1 · About Me</p>
-        <h2>It starts with a blank die — and a plan.</h2>
-        <p>Every block starts as intent, then becomes geometry. I read the schematic for what must match, what must stay quiet, and which nets carry current that matters — then floorplan for symmetry and gradients before routing a single wire.</p>
-        <p>With 1.8 years across 180nm to 22nm nodes, my work spans voltage references, PMIC power devices, op-amps, comparators, DAC unit cells and test structures.</p>
-        <div class="stats">
-          <div><strong>1.8</strong><span>Years of layout</span></div>
-          <div><strong>180–22nm</strong><span>Technology nodes</span></div>
-          <div><strong>9.09</strong><span>BE ECE GPA</span></div>
+<!-- 2 · DOORS : Magic happens behind the doors -->
+<section id="doors" class="section doors-section">
+  <div class="wrap">
+    <p class="eyebrow reveal">My Skills</p>
+    <h2 class="reveal">Magic happens <span class="grad">behind the doors</span></h2>
+    <p class="section-sub reveal">Hover or tap a door to peek inside.</p>
+    <div class="doors">
+      <article class="door-wrap reveal" tabindex="0" aria-label="Analog Layout skills. Activate to open the door.">
+        <div class="door-room">
+          <h3>Analog Layout</h3>
+          <ul><li>Matching &amp; common-centroid</li><li>Interdigitation &amp; dummies</li><li>Gradient-aware placement</li><li>Guard rings &amp; shielding</li><li>Resistor ladders</li></ul>
         </div>
-      </div>
-    </section>
-
-    <!-- STEP 2 · EXPERTISE -->
-    <section id="expertise" class="step step-right" data-step="2">
-      <div class="step-panel">
-        <p class="eyebrow">Step 2 · Expertise</p>
-        <h2>Devices placed to match — A beside B, B beside A.</h2>
-        <ul class="plain-list">
-          <li><b>Matching &amp; Common-Centroid</b> — interdigitation, dummies, gradient-aware placement.</li>
-          <li><b>Power FET Layout</b> — current density, electromigration, thermal symmetry.</li>
-          <li><b>DAC Arrays &amp; Unit Cells</b> — repeatable 6–9-bit cells, identical environments.</li>
-          <li><b>Verification Closure</b> — DRC, LVS and antenna checks driven to clean.</li>
-          <li><b>SKILL &amp; Python Automation</b> — Virtuoso utilities, KLayout PDK automation.</li>
-          <li><b>Routing Resistance</b> — low-resistance ladders, shielding, guard rings.</li>
-        </ul>
-        <ul class="tags"><li>Cadence Virtuoso</li><li>KLayout</li><li>Xschem</li><li>180nm</li><li>130nm</li><li>65nm</li><li>22nm</li></ul>
-      </div>
-    </section>
-
-    <!-- STEP 3 · PROJECTS -->
-    <section id="projects" class="step" data-step="3">
-      <div class="step-panel">
-        <p class="eyebrow">Step 3 · Things I’ve Built</p>
-        <h2>Then the routing connects it all.</h2>
-        <ul class="plain-list">
-          <li><b>Voltage Reference / BGR</b> — matched resistor ladders, thermal placement.</li>
-          <li><b>PMIC Power FETs &amp; Comparators</b> — balanced for current and matching.</li>
-          <li><b>Op-Amps, Comparators &amp; DACs</b> — 6–9-bit arrays from unit cells.</li>
-          <li><b>Neuromorphic Test Chip</b> — regularity and array discipline.</li>
-          <li><b>DAC Unit-Cell Layout</b> — tiling, dummies, predictable parasitics.</li>
-          <li><b>GaN / HEMT Test Structures</b> — laid out for measurement clarity.</li>
-          <li><b>KLayout PDK Automation</b> — repetitive checks as one-click routines.</li>
-          <li><b>Virtuoso SKILL Scripts</b> — <a href="https://github.com/rakshithashiremath05-source/virtuoso-skill-scripts" target="_blank" rel="noopener">view on GitHub ↗</a></li>
-          <li><b>Matching Pattern Gradient Checker</b> — patterns + gradient numbers.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- STEP 4 · PRACTICE -->
-    <section id="practice" class="step step-right" data-step="4">
-      <div class="step-panel">
-        <p class="eyebrow">Step 4 · Where I’ve Worked</p>
-        <h2>Verified clean. Signed off.</h2>
-        <ul class="plain-list">
-          <li><b>Analog Layout Engineer</b> — 1.8 years of custom analog &amp; mixed-signal layout, 180nm to 22nm.</li>
-          <li><b>BE, Electronics &amp; Communication</b> — Don Bosco Institute of Technology, GPA 9.09.</li>
-          <li><b>Learning</b> — semiconductor packaging fundamentals, AI-assisted layout methodology, two hours of deliberate practice a week.</li>
-        </ul>
-        <a class="btn btn-outline" href="https://github.com/rakshithashiremath05-source/virtuoso-skill-scripts" target="_blank" rel="noopener">SKILL Scripts on GitHub ↗</a>
-      </div>
-    </section>
-
-    <!-- STEP 5 · CONTACT -->
-    <section id="contact" class="step" data-step="5">
-      <div class="step-panel">
-        <p class="eyebrow">Step 5 · Contact</p>
-        <h2>Packaged, pinned, ready to ship.</h2>
-        <p>Curious where precision meets silicon? Connect with me and follow the journey, one layout at a time.</p>
-        <a class="btn btn-rose" href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-      </div>
-    </section>
+        <div class="door door-cerulean"><span class="door-sign">Analog<br />Layout</span><span class="knob" aria-hidden="true"></span></div>
+      </article>
+      <article class="door-wrap reveal" tabindex="0" aria-label="Mixed-Signal Layout skills. Activate to open the door.">
+        <div class="door-room">
+          <h3>Mixed-Signal Layout</h3>
+          <ul><li>PMIC power FETs</li><li>Comparators &amp; op-amps</li><li>6–9-bit DAC arrays</li><li>Unit-cell tiling</li><li>Current-density care</li></ul>
+        </div>
+        <div class="door door-rose"><span class="door-sign">Mixed-Signal<br />Layout</span><span class="knob" aria-hidden="true"></span></div>
+      </article>
+      <article class="door-wrap reveal" tabindex="0" aria-label="Automation and SKILL skills. Activate to open the door.">
+        <div class="door-room">
+          <h3>Automation &amp; SKILL</h3>
+          <ul><li>Cadence Virtuoso SKILL</li><li>KLayout PDK automation</li><li>Python utilities</li><li>Resistance calculators</li><li>One-click checks</li></ul>
+        </div>
+        <div class="door door-violet"><span class="door-sign">Automation<br />&amp; SKILL</span><span class="knob" aria-hidden="true"></span></div>
+      </article>
+      <article class="door-wrap reveal" tabindex="0" aria-label="Verification and Signoff skills. Activate to open the door.">
+        <div class="door-room">
+          <h3>Verification &amp; Signoff</h3>
+          <ul><li>DRC closure</li><li>LVS clean</li><li>Antenna checks</li><li>EM / IR awareness</li><li>Parasitic-aware routing</li></ul>
+        </div>
+        <div class="door door-blue"><span class="door-sign">Verification<br />&amp; Signoff</span><span class="knob" aria-hidden="true"></span></div>
+      </article>
+    </div>
+    <ul class="tags reveal"><li>Cadence Virtuoso</li><li>KLayout</li><li>Xschem</li><li>180nm</li><li>130nm</li><li>65nm</li><li>22nm</li></ul>
   </div>
-</div>
+</section>
+
+<!-- 3 · TIMELINE : Let's go back in time -->
+<section id="timeline" class="section timeline-section">
+  <div class="wrap">
+    <p class="eyebrow reveal">My Journey</p>
+    <h2 class="reveal">Let’s go <span class="grad">back in time.</span></h2>
+    <ol class="timeline">
+      <li class="t-item reveal"><span class="t-year">2026</span><div class="t-card">
+        <h3>Analog Layout Engineer · Pravarta Labs LLP</h3>
+        <p>1.8 years of custom analog &amp; mixed-signal layout across 180nm, 130nm, 65nm and 22nm — voltage references, PMIC power devices, DACs and test structures, plus SKILL/KLayout automation.</p>
+      </div></li>
+      <li class="t-item reveal"><span class="t-year">2025</span><div class="t-card">
+        <h3>Blocks, arrays &amp; automation</h3>
+        <p>Bandgap/voltage-reference ladders, op-amps and comparators, 6–9-bit DAC unit cells, a neuromorphic test chip, GaN/HEMT test structures — and tools like the Matching Pattern Gradient Checker.</p>
+      </div></li>
+      <li class="t-item reveal"><span class="t-year">2024</span><div class="t-card">
+        <h3>BE, Electronics &amp; Communication Engineering</h3>
+        <p>Graduated from Don Bosco Institute of Technology with a GPA of 9.09 — and stepped into IC layout.</p>
+      </div></li>
+      <li class="t-item reveal"><span class="t-year">2020</span><div class="t-card">
+        <h3>Started ECE</h3>
+        <p>Began the engineering journey that led from circuits on paper to silicon geometry — where every micron is a decision.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · PROJECTS : Things I've built -->
+<section id="projects" class="section projects-section">
+  <div class="wrap">
+    <p class="eyebrow reveal">Projects</p>
+    <h2 class="reveal">Things <span class="grad">I’ve built</span></h2>
+    <div class="cards">
+      <article class="card reveal"><span class="card-tag">Voltage Reference</span><h3>Bandgap / BGR Layout</h3><p>Matched resistor ladders and thermal placement for a stable reference.</p></article>
+      <article class="card reveal"><span class="card-tag">PMIC</span><h3>Power FETs &amp; Comparators</h3><p>Balanced for current density, electromigration and matching.</p></article>
+      <article class="card reveal"><span class="card-tag">Analog Blocks</span><h3>Op-Amps, Comparators &amp; DACs</h3><p>6–9-bit arrays built from identical unit cells.</p></article>
+      <article class="card reveal"><span class="card-tag">Test Chip</span><h3>Neuromorphic Test Chip</h3><p>Regularity and array discipline across a research test chip.</p></article>
+      <article class="card reveal"><span class="card-tag">DAC</span><h3>DAC Unit-Cell Layout</h3><p>Tiling, dummies and predictable parasitics, cell after cell.</p></article>
+      <article class="card reveal"><span class="card-tag">Test Structures</span><h3>GaN / HEMT Structures</h3><p>Laid out for measurement clarity and clean probing.</p></article>
+      <article class="card reveal"><span class="card-tag">Automation</span><h3>KLayout PDK Automation</h3><p>Repetitive layout checks turned into one-click routines.</p></article>
+      <article class="card reveal"><span class="card-tag">SKILL</span><h3>Virtuoso SKILL Scripts</h3><p>Utilities like the Local Body Connection checker for schematics.</p><a class="card-link" href="https://github.com/rakshithashiremath05-source/virtuoso-skill-scripts" target="_blank" rel="noopener">View on GitHub ↗</a></article>
+      <article class="card reveal"><span class="card-tag">Tool</span><h3>Matching Pattern Gradient Checker</h3><p>Generate matching patterns and read first/second-order gradient numbers instantly.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CONTACT -->
+<section id="contact" class="section contact-section">
+  <div class="wrap contact-inner reveal">
+    <p class="eyebrow">Contact</p>
+    <h2>Got a project?<br /><span class="grad">Let’s build it together.</span></h2>
+    <p class="section-sub">Curious where precision meets silicon? Connect with me and follow the journey, one layout at a time.</p>
+    <a class="btn btn-rose btn-big" href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap footer-inner">
     <span><b>Rakshitha S Hiremath</b> · Analog Layout Engineer</span>
-    <span class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/rakshithashiremath05-source/virtuoso-skill-scripts" target="_blank" rel="noopener">GitHub</a></span>
+    <span class="footer-links"><a href="#doors">Skills</a><a href="#timeline">Journey</a><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/rakshitha-s-hiremath" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/rakshithashiremath05-source/virtuoso-skill-scripts" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 <script src="script.js"></script>
