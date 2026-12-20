@@ -74,3 +74,11 @@ Then open <http://localhost:8000> in your browser.
 - Subtle 3D tilt on cards (mouse/pen only) and scroll-reveal animations;
   all motion respects `prefers-reduced-motion`. No 3D pictures.
 - Fully responsive with a mobile hamburger menu.
+- Electronics wire effect: a fixed Manhattan-routed trace on the right
+  edge connects Home/About/Expertise/Projects/Practice/Contact with via
+  nodes that light up as you scroll (click a via to jump), a glowing
+  signal pulse travels the trace with scroll progress (cerulean → neon
+  rose), wire connectors with vias draw in between sections, and the
+  hero chip artwork has animated traces with travelling pulses. All of
+  it respects `prefers-reduced-motion` and content stays visible if
+  JavaScript fails.

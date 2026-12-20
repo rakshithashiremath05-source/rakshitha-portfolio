@@ -129,3 +129,80 @@ html.js .card.reveal.in,html.js .about-visual.reveal.in{transform:perspective(90
  .stats{grid-template-columns:1fr;gap:.8rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal,html.js .reveal{opacity:1;transform:none}}
+
+/* ===== Electronics wire / routing effect ===== */
+/* Reserve room for the fixed routing rail so it never sits on text */
+.wrap{width:min(1180px,calc(100% - 11rem))}
+
+/* Fixed side trace: Manhattan-routed net with vias per section */
+.route-rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);width:64px;height:min(72vh,600px);z-index:40;pointer-events:none;
+ background:rgba(10,10,10,.55);border:1px solid rgba(0,123,167,.45);border-radius:18px;backdrop-filter:blur(8px);
+ box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 0 24px rgba(0,123,167,.18)}
+.route-rail-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route-track{fill:none;stroke:rgba(57,182,221,.28);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.route-progress{fill:none;stroke:url(#routeGrad);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;
+ filter:drop-shadow(0 0 6px rgba(255,32,85,.75))}
+.route-pulse{fill:#fff;stroke:var(--rose);stroke-width:3;filter:drop-shadow(0 0 10px var(--rose))}
+.route-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);pointer-events:auto;
+ width:34px;height:34px;display:grid;place-items:center;text-decoration:none}
+.route-via{width:15px;height:15px;border-radius:50%;background:#0A0A0A;border:3px solid var(--cerulean);
+ box-shadow:0 0 0 3px rgba(0,123,167,.25);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
+.route-node:hover .route-via,.route-node:focus-visible .route-via{transform:scale(1.25);border-color:#fff}
+.route-node.is-passed .route-via{background:var(--cerulean)}
+.route-node.is-active .route-via{background:var(--rose);border-color:#fff;transform:scale(1.3);
+ box-shadow:0 0 0 5px rgba(255,32,85,.3),0 0 18px var(--rose)}
+.route-label{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);white-space:nowrap;
+ font:700 .72rem "Space Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+ background:rgba(10,10,10,.88);border:1px solid rgba(0,123,167,.6);border-radius:6px;padding:.3rem .55rem;
+ opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.route-node:hover .route-label,.route-node:focus-visible .route-label,.route-node.is-active .route-label{opacity:1;transform:translate(0,-50%)}
+.route-node.is-active .route-label{border-color:var(--rose);color:#ffd7e2}
+
+/* Wire connectors routing from one section block to the next */
+.wire-connector{position:relative;z-index:5;height:72px;margin-block:-36px;pointer-events:none}
+.wire-connector svg{width:100%;height:100%;display:block;overflow:visible}
+.wire-flip svg{transform:scaleY(-1)}
+.wire-track{fill:none;stroke:rgba(0,123,167,.22);stroke-width:3;stroke-linejoin:round}
+.wire-path{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;
+ filter:drop-shadow(0 0 5px rgba(255,32,85,.55));stroke-dasharray:100;stroke-dashoffset:0}
+html.js .wire-path{stroke-dashoffset:100;transition:stroke-dashoffset 1.6s ease}
+html.js .wire-connector.in .wire-path,html.reveal-fallback .wire-path{stroke-dashoffset:0}
+.wire-via{fill:#0A0A0A;stroke:var(--cerulean);stroke-width:3}
+.wire-via-rose{stroke:var(--rose)}
+.wire-net{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ font:700 .68rem "Space Grotesk",monospace;letter-spacing:.22em;color:#ffd7e2;
+ background:#0A0A0A;border:1px solid rgba(255,32,85,.65);border-radius:999px;padding:.28rem .8rem;
+ box-shadow:0 6px 20px rgba(0,0,0,.35)}
+html.js .wire-net{opacity:0;transition:opacity .6s ease .7s}
+html.js .wire-connector.in .wire-net,html.reveal-fallback .wire-net{opacity:1}
+
+/* Hero traces with travelling signal pulses */
+.hero-trace{stroke:#39b6dd;stroke-width:3;stroke-dasharray:14 86;opacity:.9;
+ filter:drop-shadow(0 0 6px rgba(0,123,167,.9));animation:trace-flow 3.2s linear infinite}
+.hero-trace-rose{stroke:var(--rose);filter:drop-shadow(0 0 6px rgba(255,32,85,.9));animation-duration:4.2s}
+@keyframes trace-flow{to{stroke-dashoffset:-100}}
+.hero-pulse{fill:#fff;stroke:var(--cerulean);stroke-width:3;filter:drop-shadow(0 0 10px #39b6dd)}
+.hero-pulse-rose{stroke:var(--rose);filter:drop-shadow(0 0 10px var(--rose))}
+
+@media(max-width:900px){
+ .wrap{width:min(1180px,calc(100% - 7.5rem))}
+ .route-rail{right:8px;width:48px;height:min(64vh,520px);border-radius:14px}
+ .route-label{display:none}
+}
+@media(max-width:680px){
+ /* Slim rail hugging the edge; content shifted left to stay clear */
+ .wrap{width:calc(100% - 3.4rem);margin-left:.7rem;margin-right:2.7rem}
+ .route-rail{right:3px;width:32px;height:min(58vh,460px);background:rgba(10,10,10,.42);border-radius:12px}
+ .route-track,.route-progress{stroke-width:5}
+ .route-node{width:30px;height:30px}
+ .route-via{width:12px;height:12px;border-width:2.5px}
+ .route-pulse{r:5}
+ .wire-connector{height:56px;margin-block:-28px}
+ .wire-net{font-size:.58rem;padding:.22rem .6rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-trace{animation:none;stroke-dasharray:none;opacity:.55}
+ .route-pulse{display:none}
+ html.js .wire-path{stroke-dashoffset:0;transition:none}
+ html.js .wire-net{opacity:1;transition:none}
+}

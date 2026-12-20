@@ -121,6 +121,84 @@
     }
   } catch (e) { /* active-link highlighting is decorative */ }
 
+
+  /* ---------- Routing rail: scroll progress pulse + section vias ---------- */
+  try {
+    var progressPath = document.getElementById("routeProgress");
+    var pulse = document.getElementById("routePulse");
+    var nodes = Array.prototype.slice.call(document.querySelectorAll(".route-node"));
+    var sectionIds = ["home", "about", "expertise", "projects", "practice", "contact"];
+    var sections = sectionIds.map(function (id) { return document.getElementById(id); });
+    if (progressPath && progressPath.getTotalLength) {
+      var totalLen = progressPath.getTotalLength();
+      progressPath.style.strokeDasharray = totalLen;
+      progressPath.style.strokeDashoffset = totalLen;
+      var ticking = false;
+      var updateRail = function () {
+        ticking = false;
+        var doc = document.documentElement;
+        var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        var ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        progressPath.style.strokeDashoffset = totalLen * (1 - ratio);
+        if (pulse && !reduced) {
+          var pt = progressPath.getPointAtLength(totalLen * ratio);
+          pulse.setAttribute("cx", pt.x);
+          pulse.setAttribute("cy", pt.y);
+        }
+        // Active section = last one whose top passed 45% of viewport
+        var probe = window.scrollY + window.innerHeight * 0.45;
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) {
+          if (sec && sec.offsetTop <= probe) activeIdx = i;
+        });
+        nodes.forEach(function (node, i) {
+          node.classList.toggle("is-active", i === activeIdx);
+          node.classList.toggle("is-passed", i < activeIdx);
+          if (i === activeIdx) node.setAttribute("aria-current", "true");
+          else node.removeAttribute("aria-current");
+        });
+      };
+      var requestRail = function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(updateRail); }
+      };
+      window.addEventListener("scroll", requestRail, { passive: true });
+      window.addEventListener("resize", requestRail, { passive: true });
+      updateRail();
+    }
+    if (reduced) {
+      // Stop SMIL hero pulses too (CSS cannot pause animateMotion)
+      document.querySelectorAll(".hero-art svg").forEach(function (svg) {
+        if (svg.pauseAnimations) svg.pauseAnimations();
+      });
+    }
+  } catch (e) { /* routing rail is decorative navigation */ }
+
+  /* ---------- Wire connectors draw in on scroll ---------- */
+  try {
+    var wires = Array.prototype.slice.call(document.querySelectorAll(".wire-connector"));
+    if (reduced || !("IntersectionObserver" in window)) {
+      wires.forEach(function (w) { w.classList.add("in"); });
+    } else {
+      var wo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            wo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      wires.forEach(function (w) { wo.observe(w); });
+      window.setTimeout(function () {
+        wires.forEach(function (w) { w.classList.add("in"); });
+        wo.disconnect();
+      }, 6000);
+    }
+  } catch (e) {
+    document.querySelectorAll(".wire-connector").forEach(function (w) {
+      w.classList.add("in");
+    });
+  }
+
   /* ---------- Subtle 3D tilt on cards (mouse/pen only) ---------- */
   try {
     if (reduced) return;
