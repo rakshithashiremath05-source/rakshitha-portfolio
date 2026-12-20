@@ -82,3 +82,9 @@ Then open <http://localhost:8000> in your browser.
   hero chip artwork has animated traces with travelling pulses. All of
   it respects `prefers-reduced-motion` and content stays visible if
   JavaScript fails.
+- Page transition: clicking a nav link or routing via crumbles the
+  current view away in fragments, then a connecting-switch animation
+  closes with a spark (wire lights cerulean → neon rose) before the
+  target section enters. Scrolling past a wire connector shows a
+  brief mini switch + spark instead. Reduced-motion users get plain
+  instant anchor navigation.

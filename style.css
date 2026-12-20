@@ -206,3 +206,125 @@ html.js .wire-connector.in .wire-net,html.reveal-fallback .wire-net{opacity:1}
  html.js .wire-path{stroke-dashoffset:0;transition:none}
  html.js .wire-net{opacity:1;transition:none}
 }
+
+/* ===== Crumble + connecting-switch page transition =====
+   Nav / routing-rail click: the current view crumbles away in
+   fragments, a switch lever closes with a spark, the wire lights
+   cerulean -> neon rose, then the target section enters.
+   Scrolling past a wire connector shows a mini switch + spark.
+   Overlay is pointer-events:none and JS-created, so without JS
+   (or with reduced motion) navigation is plain anchors. */
+.page-transition{position:fixed;inset:0;z-index:90;pointer-events:none;
+  visibility:hidden;overflow:hidden}
+.page-transition.is-on{visibility:visible}
+.page-transition::before{content:"";position:absolute;inset:0;
+  background:rgba(10,10,10,0);transition:background .3s ease}
+.page-transition.is-dim::before{background:rgba(10,10,10,.58)}
+.page-transition.is-fading{opacity:0;transition:opacity .3s ease}
+.crumble-layer{position:absolute;inset:0;overflow:hidden}
+.crumble-tile{position:absolute;will-change:transform,opacity;
+  border:1px solid rgba(255,255,255,.14);
+  animation:crumble-fall .8s cubic-bezier(.45,.05,.75,.6) forwards;
+  animation-delay:var(--cr-delay,0ms)}
+@keyframes crumble-fall{
+  0%{transform:translate(0,0) rotate(0deg);opacity:1}
+  14%{transform:translate(3px,6px) rotate(2deg);opacity:1}
+  100%{transform:translate(var(--cr-dx,0px),112vh) rotate(var(--cr-rot,120deg));opacity:.85}
+}
+main.page-shake{animation:page-shake .38s ease-in-out}
+@keyframes page-shake{
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(-5px,2px)}
+  45%{transform:translate(5px,-2px)}
+  70%{transform:translate(-3px,1px)}
+}
+
+/* Connecting switch, centre screen */
+.switch-stage{position:absolute;left:50%;top:50%;width:min(420px,88vw);
+  transform:translate(-50%,-50%) scale(.88);opacity:0;
+  transition:opacity .25s ease,transform .25s ease;
+  background:rgba(10,10,10,.92);border:1px solid rgba(0,123,167,.65);
+  border-radius:18px;padding:1.1rem 1.2rem .9rem;text-align:center;
+  box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,32,85,.15),
+             0 0 44px rgba(0,123,167,.35)}
+.page-transition.show-switch .switch-stage{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.switch-svg{width:100%;height:auto;display:block;overflow:visible}
+.switch-wire{fill:none;stroke:rgba(0,123,167,.45);stroke-width:6;stroke-linecap:round;
+  transition:stroke .2s ease,filter .2s ease}
+.switch-post{stroke:rgba(185,198,206,.7);stroke-width:4;stroke-linecap:round}
+.switch-contact{fill:#0A0A0A;stroke:#39b6dd;stroke-width:4}
+.switch-contact--out{stroke:var(--rose)}
+.switch-lever{transform:rotate(-34deg);transform-origin:95px 90px;
+  transition:transform .3s cubic-bezier(.25,1.7,.45,1)}
+.switch-lever line{stroke:#fff;stroke-width:7;stroke-linecap:round;
+  filter:drop-shadow(0 0 6px rgba(57,182,221,.9))}
+.switch-lever circle{fill:var(--rose);stroke:#fff;stroke-width:3}
+.page-transition.is-connected .switch-lever{transform:rotate(0deg)}
+.page-transition.is-connected .switch-wire--in{stroke:#39b6dd;
+  filter:drop-shadow(0 0 8px rgba(0,123,167,.95))}
+.page-transition.is-connected .switch-wire--out{stroke:var(--rose);
+  filter:drop-shadow(0 0 10px rgba(255,32,85,.95))}
+.switch-label{font:700 .72rem "Space Grotesk",sans-serif;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+.page-transition.is-connected .switch-label{color:#ffd7e2}
+
+/* Spark burst (at switch contact / wire-connector via) */
+.spark-burst{position:absolute;left:50%;top:50%;width:0;height:0;z-index:6;
+  pointer-events:none}
+.spark-burst--fixed{position:fixed;z-index:95}
+.spark-core{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.4);
+  background:radial-gradient(circle,#fff 0 28%,#39b6dd 45%,rgba(255,32,85,.85) 70%,transparent 72%);
+  opacity:0;pointer-events:none}
+.spark-burst.spark-on .spark-core{animation:spark-flash .55s ease-out forwards}
+@keyframes spark-flash{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(2.6)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(4.2)}
+}
+.spark-particle{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;
+  margin:-2.5px 0 0 -2.5px;opacity:0;pointer-events:none;
+  background:#fff;box-shadow:0 0 8px 2px rgba(57,182,221,.9)}
+.spark-particle.sp-cerulean{background:#39b6dd;box-shadow:0 0 9px 2px rgba(0,123,167,.95)}
+.spark-particle.sp-rose{background:var(--rose);box-shadow:0 0 9px 2px rgba(255,32,85,.95)}
+.spark-particle.sp-streak{width:14px;height:2.5px;border-radius:2px;margin:-1.25px 0 0 -7px}
+.spark-burst.spark-on .spark-particle{
+  animation:spark-fly .72s cubic-bezier(.12,.72,.28,1) forwards;
+  animation-delay:var(--sp-delay,0ms)}
+@keyframes spark-fly{
+  0%{opacity:0;transform:translate(0,0) rotate(var(--sp-rot,0deg)) scale(1)}
+  12%{opacity:1}
+  100%{opacity:0;transform:translate(var(--sp-dx,40px),var(--sp-dy,-30px)) rotate(var(--sp-rot,0deg)) scale(.35)}
+}
+
+/* Incoming section entrance after the switch connects */
+.switch-entrance{animation:switch-entrance .65s cubic-bezier(.2,.8,.3,1)}
+@keyframes switch-entrance{
+  from{opacity:.2;transform:translateY(28px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Mini switch shown briefly at a wire connector while scrolling */
+.wire-switch{position:absolute;left:50%;top:50%;width:92px;z-index:7;
+  transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
+.wire-switch svg{width:100%;height:auto;display:block;overflow:visible}
+.wire-switch .switch-lever{transform-origin:95px 90px}
+.wire-switch.is-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.wire-switch.is-connected .switch-lever{transform:rotate(0deg)}
+.wire-switch.is-connected .switch-wire--in{stroke:#39b6dd;
+  filter:drop-shadow(0 0 7px rgba(0,123,167,.95))}
+.wire-switch.is-connected .switch-wire--out{stroke:var(--rose);
+  filter:drop-shadow(0 0 8px rgba(255,32,85,.95))}
+
+@media(max-width:680px){
+  .switch-stage{padding:.85rem .9rem .7rem;border-radius:14px}
+  .wire-switch{width:72px}
+  .spark-particle{width:4px;height:4px}
+  .spark-particle.sp-streak{width:10px;height:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-transition,.spark-burst,.wire-switch{display:none!important}
+  main.page-shake,.switch-entrance{animation:none}
+}

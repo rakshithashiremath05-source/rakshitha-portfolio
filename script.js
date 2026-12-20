@@ -199,6 +199,251 @@
     });
   }
 
+
+  /* ---------- Crumble + connecting-switch page transition ---------- */
+  try {
+    if (!reduced) {
+      var SECTION_IDS = ["home", "about", "expertise", "projects", "practice", "contact"];
+      var transitioning = false;
+
+      var switchSVG = function (cls) {
+        return '<svg class="' + cls + '" viewBox="0 0 320 140" aria-hidden="true">' +
+          '<path class="switch-wire switch-wire--in" d="M8 90 H95"/>' +
+          '<path class="switch-wire switch-wire--out" d="M225 90 H312"/>' +
+          '<line class="switch-post" x1="95" y1="90" x2="95" y2="122"/>' +
+          '<line class="switch-post" x1="225" y1="90" x2="225" y2="122"/>' +
+          '<g class="switch-lever"><line x1="95" y1="90" x2="225" y2="90"/>' +
+          '<circle cx="225" cy="90" r="9"/></g>' +
+          '<circle class="switch-contact" cx="95" cy="90" r="9"/>' +
+          '<circle class="switch-contact switch-contact--out" cx="225" cy="90" r="9"/>' +
+          '</svg>';
+      };
+
+      var makeSpark = function (count) {
+        var burst = document.createElement("div");
+        burst.className = "spark-burst";
+        burst.setAttribute("aria-hidden", "true");
+        var core = document.createElement("span");
+        core.className = "spark-core";
+        burst.appendChild(core);
+        for (var i = 0; i < count; i++) {
+          var p = document.createElement("span");
+          var kind = i % 3;
+          p.className = "spark-particle" +
+            (kind === 0 ? " sp-cerulean" : kind === 1 ? " sp-rose" : " sp-streak");
+          var ang = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+          var dist = 34 + Math.random() * 58;
+          p.style.setProperty("--sp-dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+          p.style.setProperty("--sp-dy", (Math.sin(ang) * dist - 14).toFixed(1) + "px");
+          p.style.setProperty("--sp-rot", (ang * 180 / Math.PI).toFixed(0) + "deg");
+          p.style.setProperty("--sp-delay", (Math.random() * 70).toFixed(0) + "ms");
+          burst.appendChild(p);
+        }
+        return burst;
+      };
+      var fireSpark = function (burst) {
+        if (!burst) return;
+        burst.classList.remove("spark-on");
+        void burst.offsetWidth; /* restart animation */
+        burst.classList.add("spark-on");
+      };
+
+      /* Overlay: crumble tiles + switch stage (built once, reused) */
+      var overlay = document.createElement("div");
+      overlay.className = "page-transition";
+      overlay.setAttribute("aria-hidden", "true");
+      var crumbleLayer = document.createElement("div");
+      crumbleLayer.className = "crumble-layer";
+      var stage = document.createElement("div");
+      stage.className = "switch-stage";
+      stage.innerHTML = switchSVG("switch-svg") +
+        '<div class="switch-label">Connecting</div>';
+      var stageSpark = makeSpark(18);
+      /* Contact point in the 320x140 viewBox is (225,90); place the
+         spark over it, accounting for stage padding via percentages
+         of the stage box (close enough visually at all widths). */
+      stageSpark.style.left = "72%";
+      stageSpark.style.top = "52%";
+      stage.appendChild(stageSpark);
+      overlay.appendChild(crumbleLayer);
+      overlay.appendChild(stage);
+      document.body.appendChild(overlay);
+
+      var TILE_COLOURS = ["#0A0A0A", "#111418", "#0d2b38", "#007BA7",
+                          "#eef6fa", "#1a0d13", "#FF2055", "#123a4a"];
+      var buildCrumble = function () {
+        crumbleLayer.innerHTML = "";
+        var cols = window.innerWidth < 680 ? 7 : 11;
+        var rows = 8;
+        var frag = document.createDocumentFragment();
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            var t = document.createElement("div");
+            t.className = "crumble-tile";
+            t.style.left = (c * 100 / cols) + "%";
+            t.style.top = (r * 100 / rows) + "%";
+            t.style.width = (100 / cols + 0.6) + "%";
+            t.style.height = (100 / rows + 0.8) + "%";
+            /* Mostly dark fragments, occasional cerulean/rose/ice */
+            var pick = Math.random();
+            t.style.background = pick < 0.62
+              ? TILE_COLOURS[Math.floor(Math.random() * 3)]
+              : TILE_COLOURS[3 + Math.floor(Math.random() * 5)];
+            var jag = function () { return (Math.random() * 22).toFixed(0) + "%"; };
+            t.style.clipPath = "polygon(" + jag() + " 0, 100% " + jag() +
+              ", " + (78 + Math.random() * 22).toFixed(0) + "% 100%, 0 " +
+              (78 + Math.random() * 22).toFixed(0) + "%)";
+            t.style.setProperty("--cr-delay",
+              (Math.random() * 190 + r * 26).toFixed(0) + "ms");
+            t.style.setProperty("--cr-dx",
+              ((Math.random() - 0.5) * 190).toFixed(0) + "px");
+            t.style.setProperty("--cr-rot",
+              ((Math.random() - 0.5) * 340).toFixed(0) + "deg");
+            frag.appendChild(t);
+          }
+        }
+        crumbleLayer.appendChild(frag);
+      };
+
+      var scrollToSection = function (target) {
+        var bar = document.querySelector(".topbar");
+        var offset = bar ? bar.offsetHeight : 0;
+        var y = target.getBoundingClientRect().top + window.scrollY - offset + 2;
+        window.scrollTo(0, Math.max(0, y));
+      };
+
+      var runTransition = function (target, hash) {
+        transitioning = true;
+        var main = document.querySelector("main");
+        var done = false;
+        var timers = [];
+        var later = function (fn, ms) { timers.push(window.setTimeout(fn, ms)); };
+        var finish = function () {
+          if (done) return;
+          done = true;
+          timers.forEach(window.clearTimeout);
+          overlay.className = "page-transition";
+          crumbleLayer.innerHTML = "";
+          if (main) main.classList.remove("page-shake");
+          transitioning = false;
+        };
+        try {
+          buildCrumble();
+          overlay.className = "page-transition is-on";
+          if (main) {
+            main.classList.remove("page-shake");
+            void main.offsetWidth;
+            main.classList.add("page-shake");
+          }
+          /* 1) page crumbles (~800ms), backdrop dims behind switch */
+          later(function () { overlay.classList.add("is-dim", "show-switch"); }, 620);
+          /* 2) switch lever closes, spark at contact, wire lights */
+          later(function () {
+            overlay.classList.add("is-connected");
+            fireSpark(stageSpark);
+          }, 880);
+          /* 3) jump to target + entrance animation */
+          later(function () {
+            scrollToSection(target);
+            try { window.history.pushState(null, "", hash); } catch (e) { /* file:// */ }
+            target.classList.remove("switch-entrance");
+            void target.offsetWidth;
+            target.classList.add("switch-entrance");
+            window.setTimeout(function () {
+              target.classList.remove("switch-entrance");
+            }, 750);
+          }, 1180);
+          /* 4) overlay fades, cleanup */
+          later(function () { overlay.classList.add("is-fading"); }, 1260);
+          later(finish, 1620);
+          /* Hard fallback: never trap the user mid-transition */
+          later(function () { scrollToSection(target); finish(); }, 2200);
+        } catch (e) {
+          scrollToSection(target);
+          finish();
+        }
+      };
+
+      var navLinks = document.querySelectorAll(
+        '.site-nav a[href^="#"], .route-node[href^="#"], .brand[href^="#"],' +
+        ' .btn[href^="#"], .scroll-cue[href^="#"]');
+      navLinks.forEach(function (a) {
+        a.addEventListener("click", function (event) {
+          var hash = a.getAttribute("href");
+          var id = hash && hash.slice(1);
+          if (!id || SECTION_IDS.indexOf(id) === -1) return;
+          var target = document.getElementById(id);
+          if (!target) return;
+          event.preventDefault();
+          if (transitioning) return;
+          /* Already looking at it: no crumble, just settle there */
+          var r = target.getBoundingClientRect();
+          if (r.top > -80 && r.top < window.innerHeight * 0.4) {
+            scrollToSection(target);
+            try { window.history.pushState(null, "", hash); } catch (e) { /* ignore */ }
+            return;
+          }
+          runTransition(target, hash);
+        });
+      });
+
+      /* Lighter scroll version: mini switch + spark at each wire
+         connector as it crosses, incoming section rises in.
+         Re-arms when the connector leaves the viewport. */
+      if ("IntersectionObserver" in window) {
+        var connectors = Array.prototype.slice.call(
+          document.querySelectorAll(".wire-connector"));
+        connectors.forEach(function (conn, idx) {
+          var mini = document.createElement("div");
+          mini.className = "wire-switch";
+          mini.setAttribute("aria-hidden", "true");
+          mini.innerHTML = switchSVG("");
+          var miniSpark = makeSpark(10);
+          miniSpark.style.left = "70%";
+          miniSpark.style.top = "64%";
+          mini.appendChild(miniSpark);
+          conn.appendChild(mini);
+          conn.__miniSwitch = mini;
+          conn.__miniSpark = miniSpark;
+          conn.__nextSection = document.getElementById(SECTION_IDS[idx + 1]);
+        });
+        var switchIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var conn = entry.target;
+            var mini = conn.__miniSwitch;
+            if (!mini) return;
+            if (entry.isIntersecting) {
+              if (transitioning || conn.__switchBusy) return;
+              conn.__switchBusy = true;
+              mini.classList.add("is-on");
+              window.setTimeout(function () {
+                mini.classList.add("is-connected");
+                fireSpark(conn.__miniSpark);
+                var next = conn.__nextSection;
+                if (next && !transitioning) {
+                  next.classList.remove("switch-entrance");
+                  void next.offsetWidth;
+                  next.classList.add("switch-entrance");
+                  window.setTimeout(function () {
+                    next.classList.remove("switch-entrance");
+                  }, 750);
+                }
+              }, 260);
+              window.setTimeout(function () {
+                mini.classList.remove("is-on");
+                window.setTimeout(function () {
+                  mini.classList.remove("is-connected");
+                  conn.__switchBusy = false;
+                }, 240);
+              }, 1150);
+            }
+          });
+        }, { threshold: 0.55 });
+        connectors.forEach(function (conn) { switchIO.observe(conn); });
+      }
+    }
+  } catch (e) { /* transition is decorative; anchors still work */ }
+
   /* ---------- Subtle 3D tilt on cards (mouse/pen only) ---------- */
   try {
     if (reduced) return;
