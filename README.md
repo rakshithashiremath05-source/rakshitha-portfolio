@@ -11,6 +11,8 @@ rakshitha-portfolio-vscode/
 ├── index.html      ← page content (nav, hero, about, expertise, projects, practice, contact)
 ├── style.css       ← jet black / cerulean / neon rose industrial-template styling, animations
 ├── script.js       ← chapter navigation + 3D tilt/parallax effects
+├── avatar-3d.webp  ← 3D avatar hero image
+├── voice-intro.mp3 ← voice introduction audio
 └── README.md
 ```
 
@@ -97,3 +99,9 @@ Then open <http://localhost:8000> in your browser.
   card reveals. Checked for laptop and phone widths (content stays
   clear of the routing rail); `prefers-reduced-motion` disables the
   new motion and content is visible without JavaScript.
+
+- Hero features a 3D avatar in a glass frame with speech bubble and a
+  "Hear my intro" voice-introduction button (play/pause, equalizer
+  animation, avatar bobs while speaking; no autoplay). Projects
+  eyebrow reads "Things I've Built" and Practice reads "Where I've
+  Worked".

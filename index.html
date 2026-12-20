@@ -20,6 +20,7 @@ window.__portfolioRevealFallback = window.setTimeout(function () {
   }
 }, 1500);
 </script>
+<link rel="preload" as="image" href="avatar-3d.webp" fetchpriority="high" />
 <link rel="stylesheet" href="style.css" />
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -78,7 +79,8 @@ window.__portfolioRevealFallback = window.setTimeout(function () {
       </g>
     </svg>
   </div>
-  <div class="wrap hero-inner">
+  <div class="wrap hero-inner hero-grid">
+    <div class="hero-copy">
     <p class="eyebrow reveal">Analog &amp; Mixed-Signal IC Layout</p>
     <h1 class="reveal">Precision Analog Layout, <span>Built to Match</span></h1>
     <p class="hero-sub reveal">I’m <strong>Rakshitha S Hiremath</strong>, an Analog Layout Engineer crafting matched, symmetric, verification-clean layout — from bandgap references and power FETs to DAC arrays and automation that saves hours.</p>
@@ -89,6 +91,19 @@ window.__portfolioRevealFallback = window.setTimeout(function () {
     <div class="hero-badges reveal" aria-label="Highlights">
       <span>✓ Matching &amp; common-centroid</span><span>✓ DRC / LVS clean</span><span>✓ SKILL &amp; Python automation</span>
     </div>
+    </div>
+    <figure class="hero-avatar reveal" data-tilt="6">
+      <div class="avatar-frame">
+        <img src="avatar-3d.webp" alt="3D avatar of Rakshitha, an analog layout engineer, at a desk with monitors showing IC layout" width="720" height="720" loading="eager" fetchpriority="high" decoding="async" />
+        <span class="speech-bubble">Hi, I’m Rakshitha!</span>
+      </div>
+      <button type="button" class="voice-btn" id="voiceIntroBtn" aria-pressed="false" aria-label="Play voice introduction">
+        <span class="voice-icon" aria-hidden="true">▶</span>
+        <span class="voice-label">Hear my intro</span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <audio id="voiceIntroAudio" src="voice-intro.mp3" preload="metadata"></audio>
+    </figure>
   </div>
   <a class="scroll-cue" href="#about" aria-label="Scroll to About">↓</a>
 </section>
@@ -170,7 +185,7 @@ window.__portfolioRevealFallback = window.setTimeout(function () {
 <!-- PROJECTS -->
 <section id="projects" class="section section-light">
   <div class="wrap">
-    <p class="eyebrow eyebrow-dark reveal">Latest Projects</p>
+    <p class="eyebrow eyebrow-dark reveal">Things I’ve Built</p>
     <div class="section-head reveal"><h2>Blocks, Cells &amp; Tools</h2><p>Described by craft — the techniques behind each block, without client details.</p></div>
     <div class="card-grid projects">
       <article class="card card-light tilt reveal" data-tilt="5"><span class="num">A</span><h3>Voltage Reference / BGR</h3><p>Bandgap layout with matched resistor ladders, thermal placement and low-resistance routing.</p></article>
@@ -201,7 +216,7 @@ window.__portfolioRevealFallback = window.setTimeout(function () {
 <section id="practice" class="section section-dark">
   <div class="wrap practice-grid">
     <div class="reveal">
-      <p class="eyebrow">Practice &amp; Experience</p>
+      <p class="eyebrow">Where I’ve Worked</p>
       <h2>Growing in the role, two hours a week, compounding.</h2>
       <p class="muted">A deliberate practice loop: matching and symmetry, routing resistance, automation, then review — plus semiconductor packaging fundamentals and generative-AI tools for engineering workflows.</p>
       <a class="btn btn-outline" href="https://github.com/rakshithashiremath05-source/virtuoso-skill-scripts" target="_blank" rel="noopener">SKILL Scripts on GitHub ↗</a>

@@ -650,3 +650,34 @@
     }
   } catch (e) { /* premium motion is decorative; content stays visible */ }
 })();
+
+/* Voice intro toggle (no autoplay) */
+(function () {
+  try {
+    var btn = document.getElementById("voiceIntroBtn");
+    var audio = document.getElementById("voiceIntroAudio");
+    var avatar = document.querySelector(".hero-avatar");
+    if (!btn || !audio) return;
+    var icon = btn.querySelector(".voice-icon");
+    var label = btn.querySelector(".voice-label");
+    function setState(playing) {
+      btn.classList.toggle("is-playing", playing);
+      btn.setAttribute("aria-pressed", playing ? "true" : "false");
+      btn.setAttribute("aria-label", playing ? "Pause voice introduction" : "Play voice introduction");
+      if (icon) icon.textContent = playing ? "❚❚" : "▶";
+      if (label) label.textContent = playing ? "Pause intro" : "Hear my intro";
+      if (avatar) avatar.classList.toggle("is-speaking", playing);
+    }
+    btn.addEventListener("click", function () {
+      if (audio.paused) {
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { setState(false); });
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener("play", function () { setState(true); });
+    audio.addEventListener("pause", function () { setState(false); });
+    audio.addEventListener("ended", function () { setState(false); audio.currentTime = 0; });
+  } catch (e) { /* voice intro is optional */ }
+})();
