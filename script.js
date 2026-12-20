@@ -10,6 +10,23 @@
     window.clearTimeout(window.__portfolioRevealFallback);
   }
   document.documentElement.classList.add("js");
+  /* Fresh load: no transition overlay, hero visible immediately.
+     Transition runs only from nav/rail clicks below. */
+  try {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (!window.location.hash) window.scrollTo(0, 0);
+    document.querySelectorAll(".page-transition").forEach(function (el) {
+      el.className = "page-transition";
+    });
+    document.querySelectorAll(".switch-entrance,.page-shake").forEach(function (el) {
+      el.classList.remove("switch-entrance", "page-shake");
+    });
+    document.querySelectorAll(".hero .reveal").forEach(function (el) {
+      el.classList.add("in");
+    });
+  } catch (e) { /* hero is visible via CSS regardless */ }
 
   var reduced = false;
   try {

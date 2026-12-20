@@ -85,6 +85,8 @@ footer{background:#060606;padding:2rem 0;color:var(--muted)}
 .reveal{opacity:1;transform:none}
 html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 html.js .reveal.in,html.reveal-fallback .reveal{opacity:1;transform:none}
+/* Hero must be visible immediately on fresh load, no JS/reveal dependency */
+html.js .hero .reveal,.hero .reveal{opacity:1!important;transform:none!important}
 html.js .card.reveal.in,html.js .about-visual.reveal.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 @media(max-width:1100px){
@@ -215,8 +217,8 @@ html.js .wire-connector.in .wire-net,html.reveal-fallback .wire-net{opacity:1}
    Overlay is pointer-events:none and JS-created, so without JS
    (or with reduced motion) navigation is plain anchors. */
 .page-transition{position:fixed;inset:0;z-index:90;pointer-events:none;
-  visibility:hidden;overflow:hidden}
-.page-transition.is-on{visibility:visible}
+  display:none;visibility:hidden;opacity:0;overflow:hidden}
+.page-transition.is-on{display:block;visibility:visible;opacity:1}
 .page-transition::before{content:"";position:absolute;inset:0;
   background:rgba(10,10,10,0);transition:background .3s ease}
 .page-transition.is-dim::before{background:rgba(10,10,10,.58)}
