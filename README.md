@@ -9,7 +9,7 @@ and host it anywhere that serves static files.
 ```
 rakshitha-portfolio-vscode/
 ├── index.html      ← page content (cover + hidden chapters)
-├── style.css       ← pastel magazine styling, 3D depth layers, animations
+├── style.css       ← jet black / cerulean / neon rose styling, 3D depth layers, animations
 ├── script.js       ← chapter navigation + 3D tilt/parallax effects
 └── README.md
 ```
@@ -60,13 +60,17 @@ Then open <http://localhost:8000> in your browser.
 
 - The Contact section has a single LinkedIn card that redirects directly to the
   profile in a new tab. The LinkedIn address is not shown as visible text.
-- Fonts (Playfair Display + Manrope) load from Google Fonts, with serif/sans
-  fallbacks if offline.
-- Colour palette is soft pastels (blush, lavender, mint, powder blue, peach
-  and cream) with dark plum text for readability.
+- Fonts (Space Grotesk + Manrope, with Playfair Display italic accents) load
+  from Google Fonts, with sans/serif fallbacks if offline.
+- Colour palette is Jet Black (#0A0A0A) + Cerulean Blue (#007BA7) with
+  Neon Rose (#FF2055) used sparingly as the accent for highlights, CTAs
+  and hover states, with light text for readability on black.
+- Projects/Practice link to the Virtuoso SKILL scripts repository on GitHub
+  and describe the Matching Pattern Gradient Checker tool. There is no
+  resume download.
 - The website itself is 3D (no 3D pictures): CSS perspective scenes, layered
   floating glass panels at different depths, mouse tilt with a moving glare
-  on the cover/contents/cards, parallax pastel shapes, and 3D flip chapter
+  on the cover/contents/cards, parallax cerulean/neon-rose shapes, and 3D flip chapter
   transitions. Decorative shapes are flat CSS/SVG graphics. Tilt only runs
   for mouse/pen pointers so phone tapping and scrolling stay natural, and
   all motion respects `prefers-reduced-motion`.
