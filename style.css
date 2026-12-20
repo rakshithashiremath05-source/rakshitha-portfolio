@@ -483,3 +483,7 @@ html.js .card-grid .card.reveal.in:hover{box-shadow:0 26px 54px rgba(0,123,167,.
 }
 .hero h1 span .word{background:linear-gradient(95deg,#ff5c85,var(--rose) 55%,#ff8fab);
   -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Fresh-load hero guarantee */
+.hero .reveal,.hero .word{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+.hero-inner{visibility:visible!important}

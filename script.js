@@ -16,7 +16,10 @@
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     if (!window.location.hash) window.scrollTo(0, 0);
+    window.addEventListener("load", function () { if (!window.location.hash) window.scrollTo(0, 0); });
+    window.addEventListener("pageshow", function () { if (!window.location.hash) window.scrollTo(0, 0); });
     document.querySelectorAll(".page-transition").forEach(function (el) {
       el.className = "page-transition";
     });
