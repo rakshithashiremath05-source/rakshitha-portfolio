@@ -9,8 +9,8 @@ Plain HTML, CSS and JavaScript — no build step, no dependencies.
    (Analog Layout Engineer / Mixed-Signal Layout Designer / SKILL Automation
    Builder / Matching Specialist), 3D avatar (`avatar-3d.webp`) and a
    voice-intro play button (`voice-intro.mp3`, no autoplay).
-2. **Magic happens behind the doors:** four coloured doors (cerulean, neon
-   rose, violet, blue) that swing open in 3D on hover/tap to reveal skills —
+2. **Magic happens behind the doors:** four coloured doors (lavender, pink,
+   deep lavender, blush) that swing open in 3D on hover/tap to reveal skills —
    Analog Layout, Mixed-Signal Layout, Automation & SKILL,
    Verification & Signoff.
 3. **Let's go back in time:** vertical timeline 2026 → 2020 (Pravarta Labs,
@@ -19,7 +19,8 @@ Plain HTML, CSS and JavaScript — no build step, no dependencies.
    scripts GitHub link and the Matching Pattern Gradient Checker.
 5. **Got a project? Let's build it together:** LinkedIn contact CTA.
 
-- Palette: Jet Black `#0A0A0A`, Cerulean Blue `#007BA7`, Neon Rose `#FF2055`.
+- Palette: Lavender Purple `#8B7CF6` (deep `#6D5BD0`), Pink `#FF7EB6` /
+  `#FF5C9E`, White `#FFFFFF` / off-white `#FAF7FF`, dark plum text `#2B2140`.
 - LinkedIn-only contact; no phone/email/client names; title is
   "Analog Layout Engineer".
 - Smooth scroll reveals; mobile responsive; `prefers-reduced-motion`
