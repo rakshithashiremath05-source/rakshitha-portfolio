@@ -1,6 +1,6 @@
 # Rakshitha S Hiremath — Portfolio Website
 
-A magazine-cover style portfolio for **Rakshitha S Hiremath, Analog Layout Engineer**.
+An industrial-template style portfolio (top nav, hero, about, expertise, projects, practice, contact) for **Rakshitha S Hiremath, Analog Layout Engineer**.
 Plain HTML, CSS and JavaScript — no build step, no dependencies. Edit it in VS Code
 and host it anywhere that serves static files.
 
@@ -8,8 +8,8 @@ and host it anywhere that serves static files.
 
 ```
 rakshitha-portfolio-vscode/
-├── index.html      ← page content (cover + hidden chapters)
-├── style.css       ← jet black / cerulean / neon rose styling, 3D depth layers, animations
+├── index.html      ← page content (nav, hero, about, expertise, projects, practice, contact)
+├── style.css       ← jet black / cerulean / neon rose industrial-template styling, animations
 ├── script.js       ← chapter navigation + 3D tilt/parallax effects
 └── README.md
 ```
@@ -58,9 +58,12 @@ Then open <http://localhost:8000> in your browser.
 
 ## Notes
 
-- The Contact section has a single LinkedIn card that redirects directly to the
+- Contact is LinkedIn only (nav CTA, hero button and contact band), opening the
   profile in a new tab. The LinkedIn address is not shown as visible text.
-- Fonts (Space Grotesk + Manrope, with Playfair Display italic accents) load
+- Layout is inspired by industrial website templates (sticky top nav with CTA,
+  bold dark hero, light about/projects sections, card grids, CTA band, footer)
+  with original content and CSS/SVG chip artwork — no stock photos or people.
+- Fonts (Space Grotesk + Manrope) load
   from Google Fonts, with sans/serif fallbacks if offline.
 - Colour palette is Jet Black (#0A0A0A) + Cerulean Blue (#007BA7) with
   Neon Rose (#FF2055) used sparingly as the accent for highlights, CTAs
@@ -68,11 +71,6 @@ Then open <http://localhost:8000> in your browser.
 - Projects/Practice link to the Virtuoso SKILL scripts repository on GitHub
   and describe the Matching Pattern Gradient Checker tool. There is no
   resume download.
-- The website itself is 3D (no 3D pictures): CSS perspective scenes, layered
-  floating glass panels at different depths, mouse tilt with a moving glare
-  on the cover/contents/cards, parallax cerulean/neon-rose shapes, and 3D flip chapter
-  transitions. Decorative shapes are flat CSS/SVG graphics. Tilt only runs
-  for mouse/pen pointers so phone tapping and scrolling stay natural, and
-  all motion respects `prefers-reduced-motion`.
-- Fully responsive; chapters stay hidden until clicked from the cover contents
-  menu or the Next Chapter buttons.
+- Subtle 3D tilt on cards (mouse/pen only) and scroll-reveal animations;
+  all motion respects `prefers-reduced-motion`. No 3D pictures.
+- Fully responsive with a mobile hamburger menu.
