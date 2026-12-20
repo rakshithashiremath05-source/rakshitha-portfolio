@@ -88,3 +88,12 @@ Then open <http://localhost:8000> in your browser.
   target section enters. Scrolling past a wire connector shows a
   brief mini switch + spark instead. Reduced-motion users get plain
   instant anchor navigation.
+- Premium designer/animator polish: refined Space Grotesk/Manrope
+  type scale and section rhythm, gradient buttons with shine sweep,
+  glass badges, condensing top bar, word-by-word heading reveals on
+  scroll, layered hero parallax (chip artwork layers follow mouse
+  and scroll at different rates), subtle section glow/grid parallax,
+  smooth lerped 3D mouse-follow card tilt with glare, and staggered
+  card reveals. Checked for laptop and phone widths (content stays
+  clear of the routing rail); `prefers-reduced-motion` disables the
+  new motion and content is visible without JavaScript.

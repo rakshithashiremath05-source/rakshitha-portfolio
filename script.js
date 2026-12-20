@@ -461,24 +461,189 @@
     }
   } catch (e) { /* transition is decorative; anchors still work */ }
 
-  /* ---------- Subtle 3D tilt on cards (mouse/pen only) ---------- */
+
+  /* ---------- Premium animator: words, parallax, 3D mouse-follow ---------- */
   try {
-    if (reduced) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    document.querySelectorAll("[data-tilt]").forEach(function (el) {
-      var max = parseFloat(el.getAttribute("data-tilt")) || 5;
-      el.addEventListener("pointermove", function (e) {
-        var r = el.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        var nx = (e.clientX - r.left) / r.width - 0.5;
-        var ny = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty("--ry", (nx * 2 * max).toFixed(2) + "deg");
-        el.style.setProperty("--rx", (-ny * 2 * max).toFixed(2) + "deg");
-      }, { passive: true });
-      el.addEventListener("pointerleave", function () {
-        el.style.setProperty("--rx", "0deg");
-        el.style.setProperty("--ry", "0deg");
+    var finePointer = false;
+    try { finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (e) {}
+
+    /* Word-by-word heading reveal */
+    try {
+      var splitWords = function (el) {
+        if (!el || el.dataset.wordsSplit) return;
+        var label = el.textContent.replace(/\s+/g, " ").trim();
+        if (!label) return;
+        el.setAttribute("aria-label", label);
+        var idx = 0;
+        var walk = function (node) {
+          Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+            if (child.nodeType === 3) {
+              var frag = document.createDocumentFragment();
+              child.textContent.split(/(\s+)/).forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+                var w = document.createElement("span");
+                w.className = "word";
+                w.setAttribute("aria-hidden", "true");
+                w.style.setProperty("--wi", idx++);
+                w.textContent = part;
+                frag.appendChild(w);
+              });
+              node.replaceChild(frag, child);
+            } else if (child.nodeType === 1) {
+              child.setAttribute("aria-hidden", "true");
+              walk(child);
+            }
+          });
+        };
+        walk(el);
+        el.dataset.wordsSplit = "1";
+        el.classList.add("words-ready");
+      };
+      var headings = Array.prototype.slice.call(
+        document.querySelectorAll(".hero h1, .section h2, .cta-band h2"));
+      headings.forEach(splitWords);
+      if (reduced || !("IntersectionObserver" in window)) {
+        headings.forEach(function (h) { h.classList.add("words-in"); });
+      } else {
+        var wio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("words-in");
+              wio.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+        headings.forEach(function (h) {
+          var r = h.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            /* hero / above-fold: next frame so stagger is visible */
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () { h.classList.add("words-in"); });
+            });
+          } else { wio.observe(h); }
+        });
+        window.setTimeout(function () {
+          headings.forEach(function (h) { h.classList.add("words-in"); });
+          wio.disconnect();
+        }, 4000);
+      }
+    } catch (e) {
+      document.querySelectorAll(".words-ready").forEach(function (h) {
+        h.classList.add("words-in");
       });
-    });
-  } catch (e) { /* tilt is decorative */ }
+    }
+
+    /* Staggered card reveal delays */
+    try {
+      document.querySelectorAll(".card-grid").forEach(function (grid) {
+        Array.prototype.slice.call(grid.children).forEach(function (card, i) {
+          card.style.setProperty("--stagger", (Math.min(i, 8) * 90) + "ms");
+        });
+      });
+    } catch (e) { /* stagger is decorative */ }
+
+    /* Topbar condenses after scrolling */
+    try {
+      var bar = document.querySelector(".topbar");
+      var onBarScroll = function () {
+        if (bar) bar.classList.toggle("is-scrolled", window.scrollY > 24);
+      };
+      window.addEventListener("scroll", onBarScroll, { passive: true });
+      onBarScroll();
+    } catch (e) { /* decorative */ }
+
+    if (!reduced) {
+      /* Parallax: hero mouse layers + scroll glow/grid, lerped in rAF */
+      try {
+        var hero = document.querySelector(".hero");
+        var glowSections = Array.prototype.slice.call(
+          document.querySelectorAll(".section, .cta-band"));
+        var targetMX = 0, targetMY = 0, curMX = 0, curMY = 0;
+        var parallaxTicking = false;
+        var applyParallax = function () {
+          parallaxTicking = false;
+          curMX += (targetMX - curMX) * 0.07;
+          curMY += (targetMY - curMY) * 0.07;
+          if (hero) {
+            hero.style.setProperty("--hero-mx", curMX.toFixed(4));
+            hero.style.setProperty("--hero-my", curMY.toFixed(4));
+            var hr = hero.getBoundingClientRect();
+            if (hr.bottom > 0 && hr.top < window.innerHeight) {
+              hero.style.setProperty("--hero-scroll",
+                (Math.max(0, -hr.top) * 0.16).toFixed(1) + "px");
+            }
+          }
+          glowSections.forEach(function (sec) {
+            var r = sec.getBoundingClientRect();
+            if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
+            var progress = (r.top + r.height / 2 - window.innerHeight / 2) /
+                           Math.max(1, window.innerHeight);
+            sec.style.setProperty("--glow-y", (progress * -34).toFixed(1) + "px");
+            sec.style.setProperty("--grid-y", (progress * -18).toFixed(1) + "px");
+          });
+          if (Math.abs(targetMX - curMX) > 0.001 ||
+              Math.abs(targetMY - curMY) > 0.001) requestParallax();
+        };
+        var requestParallax = function () {
+          if (!parallaxTicking) {
+            parallaxTicking = true;
+            window.requestAnimationFrame(applyParallax);
+          }
+        };
+        if (hero && finePointer) {
+          hero.addEventListener("pointermove", function (e) {
+            var r = hero.getBoundingClientRect();
+            targetMX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+            targetMY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+            requestParallax();
+          }, { passive: true });
+          hero.addEventListener("pointerleave", function () {
+            targetMX = 0; targetMY = 0; requestParallax();
+          });
+        }
+        window.addEventListener("scroll", requestParallax, { passive: true });
+        window.addEventListener("resize", requestParallax, { passive: true });
+        requestParallax();
+      } catch (e) { /* parallax is decorative */ }
+
+      /* Smooth 3D mouse-follow tilt + glare (cards, about visual) */
+      try {
+        if (finePointer) {
+          document.querySelectorAll("[data-tilt]").forEach(function (el) {
+            var max = parseFloat(el.getAttribute("data-tilt")) || 5;
+            var tx = 0, ty = 0, cx = 0, cy = 0, raf = null, hovering = false;
+            var render = function () {
+              raf = null;
+              cx += (tx - cx) * 0.14;
+              cy += (ty - cy) * 0.14;
+              el.style.setProperty("--rx", cx.toFixed(3) + "deg");
+              el.style.setProperty("--ry", cy.toFixed(3) + "deg");
+              if (hovering || Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01) {
+                raf = window.requestAnimationFrame(render);
+              }
+            };
+            var kick = function () {
+              if (!raf) raf = window.requestAnimationFrame(render);
+            };
+            el.addEventListener("pointermove", function (e) {
+              var r = el.getBoundingClientRect();
+              if (!r.width || !r.height) return;
+              var nx = (e.clientX - r.left) / r.width;
+              var ny = (e.clientY - r.top) / r.height;
+              hovering = true;
+              ty = (nx - 0.5) * 2 * max;
+              tx = -(ny - 0.5) * 2 * max;
+              el.style.setProperty("--mx", (nx * 100).toFixed(1) + "%");
+              el.style.setProperty("--my", (ny * 100).toFixed(1) + "%");
+              kick();
+            }, { passive: true });
+            el.addEventListener("pointerleave", function () {
+              hovering = false; tx = 0; ty = 0; kick();
+            });
+          });
+        }
+      } catch (e) { /* tilt is decorative */ }
+    }
+  } catch (e) { /* premium motion is decorative; content stays visible */ }
 })();

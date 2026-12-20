@@ -60,15 +60,15 @@ window.__portfolioRevealFallback = window.setTimeout(function () {
   <div class="hero-art" aria-hidden="true">
     <svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice">
       <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#007BA7"/><stop offset="1" stop-color="#FF2055"/></linearGradient></defs>
-      <g fill="none" stroke="#007BA7" stroke-opacity=".45" stroke-width="2">
+      <g class="hero-layer hero-layer--back" fill="none" stroke="#007BA7" stroke-opacity=".45" stroke-width="2">
         <path d="M520 90h220l60 60v220M120 610h260l70-70V330M700 610h140M60 180h180l50 50v120"/>
         <rect x="540" y="180" width="240" height="240" rx="22" stroke="url(#g1)" stroke-width="4"/>
         <rect x="600" y="240" width="120" height="120" rx="14"/>
         <path d="M540 240h-70M540 300h-90M540 360h-70M780 240h70M780 300h90M780 360h70M600 180v-60M660 180v-80M720 180v-60M600 420v60M660 420v80M720 420v60"/>
       </g>
-      <g fill="#FF2055"><circle cx="660" cy="300" r="10"/><circle cx="470" cy="240" r="6"/><circle cx="850" cy="300" r="6"/><circle cx="660" cy="100" r="6"/></g>
-      <g fill="#007BA7" fill-opacity=".8"><rect x="90" y="470" width="54" height="54"/><rect x="160" y="470" width="54" height="54" fill-opacity=".45"/><rect x="90" y="540" width="54" height="54" fill-opacity=".45"/><rect x="160" y="540" width="54" height="54"/></g>
-      <g class="hero-traces" fill="none" stroke-linecap="round">
+      <g class="hero-layer hero-layer--dots" fill="#FF2055"><circle cx="660" cy="300" r="10"/><circle cx="470" cy="240" r="6"/><circle cx="850" cy="300" r="6"/><circle cx="660" cy="100" r="6"/></g>
+      <g class="hero-layer hero-layer--blocks" fill="#007BA7" fill-opacity=".8"><rect x="90" y="470" width="54" height="54"/><rect x="160" y="470" width="54" height="54" fill-opacity=".45"/><rect x="90" y="540" width="54" height="54" fill-opacity=".45"/><rect x="160" y="540" width="54" height="54"/></g>
+      <g class="hero-traces hero-layer hero-layer--front" fill="none" stroke-linecap="round">
         <path class="hero-trace" pathLength="100" d="M60 180h180l50 50v120h180"/>
         <path class="hero-trace hero-trace-rose" pathLength="100" d="M120 610h260l70-70V420h90"/>
         <path class="hero-trace" pathLength="100" d="M660 100v80M780 300h70M660 500v-80"/>
